@@ -957,7 +957,7 @@ export function initTimersAndAdmin({
     const todayStr = new Date().toISOString().split("T")[0];
     document.getElementById("new-hist-date").value = todayStr;
     document.getElementById("new-hist-exp").value = u.expiryDate || todayStr;
-    document.getElementById("new-hist-pcs").value = Math.max(MIN_USER_PC_QTY, Number(u.pcCount || MIN_USER_PC_QTY));
+    document.getElementById("new-hist-pcs").value = Number(u.pcCount ?? 0);
     document.getElementById("new-hist-amt").value = calcTotals(u, true).finalTotal;
     renderAdminHistoryRows(uid);
     document.getElementById("admin-history-modal").classList.remove("hidden");
@@ -993,7 +993,7 @@ export function initTimersAndAdmin({
     const entry = {
       date: document.getElementById("new-hist-date").value,
       label: sanitizeTextInput(document.getElementById("new-hist-label").value, 80) || "30d Renewal",
-      pcCount: Math.max(MIN_USER_PC_QTY, Number(document.getElementById("new-hist-pcs").value || MIN_USER_PC_QTY)),
+      pcCount: Math.max(0, Number(document.getElementById("new-hist-pcs").value || 0)),
       amount: Number(document.getElementById("new-hist-amt").value || 0),
       days: Number(document.getElementById("new-hist-days").value || 30),
       newExpiry: document.getElementById("new-hist-exp").value
@@ -1057,7 +1057,7 @@ export function initTimersAndAdmin({
     document.getElementById("edit-service-status").value = "awaiting_payment";
     document.getElementById("edit-currency").value = "INR";
     document.getElementById("edit-rent").value = 3500;
-    document.getElementById("edit-pccount").value = MIN_USER_PC_QTY;
+    document.getElementById("edit-pccount").value = 0;
     document.getElementById("edit-discount").value = 0;
     document.getElementById("edit-days").value = 30;
     document.getElementById("edit-start").value = "";
@@ -1088,7 +1088,7 @@ export function initTimersAndAdmin({
     document.getElementById("edit-service-status").value = u.serviceStatus || (u.expiryDate ? "active" : "awaiting_payment");
     document.getElementById("edit-currency").value = u.currency || "INR";
     document.getElementById("edit-rent").value = u.rentAmount || 0;
-    document.getElementById("edit-pccount").value = Math.max(MIN_USER_PC_QTY, Number(u.pcCount || MIN_USER_PC_QTY));
+    document.getElementById("edit-pccount").value = Number(u.pcCount ?? 0);
     document.getElementById("edit-discount").value = u.discountPercent || 0;
     document.getElementById("edit-days").value = u.totalDays || 30;
     document.getElementById("edit-start").value = u.startDate || "";
@@ -1133,7 +1133,7 @@ export function initTimersAndAdmin({
       serviceStatus: statusVal,
       currency: document.getElementById("edit-currency").value,
       rentAmount: Number(document.getElementById("edit-rent").value),
-      pcCount: Math.max(MIN_USER_PC_QTY, Number(document.getElementById("edit-pccount").value || MIN_USER_PC_QTY)),
+      pcCount: Math.max(0, Number(document.getElementById("edit-pccount").value || 0)),
       pcQtyUpdated: true,
       discountPercent: Math.min(100, Math.max(0, Number(document.getElementById("edit-discount").value || 0))),
       totalDays: Number(document.getElementById("edit-days").value),

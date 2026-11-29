@@ -71,8 +71,8 @@ export function initBillingAndReceipts({
   function calcTotals(u, isAdminView = false, promoCodeOverride = null) {
     const rate = Number(u.rentAmount || 0);
     const rawQty = Number(u.pcCount || 0);
-    const qty = isAdminView
-      ? Math.max(MIN_USER_PC_QTY, rawQty || MIN_USER_PC_QTY)
+const qty = isAdminView
+      ? Math.max(0, rawQty)
       : (isUserQtyUpdated(u) ? Math.max(MIN_USER_PC_QTY, rawQty) : 0);
     const disc = Math.min(100, Math.max(0, Number(u.discountPercent || 0)));
     const subtotal = rate * qty;

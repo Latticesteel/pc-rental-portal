@@ -49,7 +49,7 @@ service cloud.firestore {
           "partPaymentRequest",
           "history"
         ])
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["pcCount"])
+&& (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["pcCount"])
             || (request.resource.data.pcCount is int && request.resource.data.pcCount >= 5 && request.resource.data.pcCount <= 200))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["serviceStatus"])
             || request.resource.data.serviceStatus in ["awaiting_payment", "requested"])
