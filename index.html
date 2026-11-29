@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lattice Cloud PC — Custom Remote Workstations & Multi-PC Portal</title>
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; frame-src 'self' https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Lattice Cloud PC — High-Speed Cloud PCs via Headscale (3D, AI, Video &amp; Gaming)</title>
   <style>
     :root {
       --bg: #090d16;
@@ -117,7 +120,7 @@
     .offer-pill.gold {
       background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;
     }
-    .contact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .contact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
     .chip {
       background: rgba(9, 13, 22, 0.78); border: 1px solid var(--border); padding: 6px 12px;
       border-radius: 99px; font-size: 0.79rem; color: #e2e8f0; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
@@ -260,21 +263,24 @@
 </head>
 <body>
 
-  <!-- NON-BLOCKING STATUS TOAST -->
   <div id="status-toast" class="toast-bar hidden"></div>
 
-  <!-- FULL-WIDTH MAINTENANCE BANNER -->
   <div id="global-maint-banner" class="maint-banner hidden">
     🛠️ Scheduled Maintenance: We are currently under maintenance and will be back shortly. Thank you for your patience!
   </div>
 
-  <!-- NAVBAR -->
   <header>
     <div class="brand">
-      🖥️ <span>Lattice Remote PC</span>
-      <span id="header-sys-status" class="sys-pill"><span class="dot"></span> All Workstations Online</span>
+      🖥️ <span>Lattice Cloud PC</span>
+      <span id="header-sys-status" class="sys-pill"><span class="dot"></span> All Cloud PCs Online</span>
     </div>
     <div class="nav-right">
+      <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(9,13,22,0.75); padding:3px 8px; border-radius:99px; border:1px solid var(--border);">
+        <span style="font-size:0.74rem; color:var(--muted);">Currency: <strong id="landing-currency-label" style="color:#67e8f9;">INR (₹)</strong></span>
+        <button type="button" id="btn-curr-inr" class="btn-primary btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.72rem;" onclick="switchLandingCurrency('INR')">₹ INR</button>
+        <button type="button" id="btn-curr-usd" class="btn-outline btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.72rem;" onclick="switchLandingCurrency('USD')">$ USD</button>
+      </div>
+      <button type="button" class="btn-outline btn-sm" onclick="openTermsModal()">📜 Terms &amp; Conditions</button>
       <button type="button" class="btn-outline btn-sm" onclick="sharePortal()">🔗 Share Site</button>
       <span id="user-greeting" class="hidden" style="font-size:0.82rem; color:var(--muted);"></span>
       <button type="button" id="btn-nav-signin" class="btn-outline btn-sm" onclick="showAuth('signin')">Sign In</button>
@@ -286,24 +292,26 @@
 
   <div class="container">
 
-    <!-- PROMO AD & CONTACT DIRECTORY -->
+    <!-- HERO & CONTACT DIRECTORY -->
     <div class="promo-card">
       <div style="flex:1; min-width:260px;">
         <div class="offer-pills">
           <span class="offer-pill">🎁 2-Hour Free Trial (Signed-Up Users Only)</span>
           <span class="offer-pill gold">🤝 +2 Free Days Per Referral</span>
-          <span class="offer-pill">👥 Minimum 5 PCs / Users</span>
-          <span class="offer-pill">⚡ Headscale + RDP Ready</span>
+          <span class="offer-pill">👥 Minimum 5 Users / Plan</span>
+          <span class="offer-pill">⚡ Headscale • DDR5 • High GPU</span>
+          <span class="offer-pill">🔑 BYOL (User Software/Game Licenses)</span>
         </div>
-        <h2 style="font-size:1.22rem; margin:4px 0 6px;">Remote Workstations Rented Strictly as Per Your Custom Requirements</h2>
+        <h2 style="font-size:1.22rem; margin:4px 0 6px;">High-Speed Cloud PCs via Headscale for 3D Rendering, AI, Video &amp; Gaming</h2>
         <p style="font-size:0.86rem; color:#cbd5e1;">
-          Dedicated high-clock CPU, fast DDR5 RAM, and NVIDIA RTX GPU nodes over <strong>Headscale & RDP</strong> for CAD, 3D Steel Detailing (SDS/2, Tekla, AVEVA E3D, AutoCAD, Bluebeam BYOL), and rendering. <strong>Sign up free to unlock your 2-Hour Free Trial!</strong>
+          Built with high-clock processors, high-speed <strong>DDR5 RAM</strong>, and capable graphics cards over <strong>Headscale</strong> for large 3D models, AI workflows, 4K/6K VFX timelines, and high-graphics 3D games for productivity and gaming cafes—targeting low downtime, low latency, and high connectivity. <strong>Minimum 5 users per subscription • User supplies own software/game licenses (BYOL).</strong>
         </p>
         <div class="contact-chips">
           <button type="button" class="chip" style="border-color:var(--whatsapp); color:#86efac; cursor:pointer;" onclick="handleLandingTrialClick()">🎁 Claim 2-Hr Free Trial (Sign Up First)</button>
-          <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20am%20interested%20in%20renting%20a%20Custom%20Remote%20PC." target="_blank" rel="noopener" class="chip">🇮🇳 WhatsApp, SMS & Calls: +919790342116</a>
-          <a href="sms:+19547512404?body=Hi%20admin%2C%20I%20am%20interested%20in%20renting%20a%20Custom%20Remote%20PC." class="chip">🇺🇸 SMS & Calls: +19547512404</a>
-          <a href="mailto:business@latticesteel.com?subject=Remote%20PC%20Rental%20Inquiry" class="chip">✉️ business@latticesteel.com</a>
+          <button type="button" class="chip" style="border-color:#60a5fa; color:#93c5fd; cursor:pointer;" onclick="openTermsModal()">📜 View Terms &amp; Conditions</button>
+          <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20am%20interested%20in%20a%20Custom%20Cloud%20PC%20plan%20(min.%205%20users)." target="_blank" rel="noopener noreferrer" class="chip">🇮🇳 WhatsApp, SMS &amp; Calls: +919790342116</a>
+          <a href="sms:+19547512404?body=Hi%20admin%2C%20I%20am%20interested%20in%20a%20Custom%20Cloud%20PC%20plan%20(min.%205%20users)." class="chip">🇺🇸 SMS &amp; Calls: +19547512404</a>
+          <a href="mailto:business@latticesteel.com?subject=Cloud%20PC%20Plan%20Inquiry%20(Min.%205%20Users)" class="chip">✉️ business@latticesteel.com</a>
         </div>
       </div>
 
@@ -330,70 +338,108 @@
       </svg>
     </div>
 
+    <!-- WHO USES CLOUD PC (7 INDUSTRIES & TEAMS) -->
+    <div class="card" style="border-color:rgba(96,165,250,0.42);">
+      <div class="card-title">
+        <span>🚀 Built for Studios, Engineering Teams, Gaming Cafes &amp; Creators</span>
+        <span style="font-size:0.78rem; color:#93c5fd;">Scale seats instantly over Headscale without buying hardware upfront (min. 5 users)</span>
+      </div>
+      <div id="audience-usecases-grid" class="offers-grid"></div>
+    </div>
+
+    <!-- 3D SOFTWARE, AI & 3D GAMES SHOWCASE -->
+    <div class="card" style="border-color:rgba(56,189,248,0.4);">
+      <div class="card-title">
+        <span>🎨 3D Rendering, BIM/CAD, Video &amp; AI Workflows + 🎮 GPU-Powered 3D Gaming (BYOL)</span>
+        <span style="font-size:0.78rem; color:#67e8f9;">Low latency • High connectivity • DDR5 + High GPU • User supplies own licenses</span>
+      </div>
+      <div class="grid-2" style="gap:16px;">
+        <div class="cred-box" style="margin-top:0;">
+          <strong style="color:#6ee7b7; font-size:0.9rem;">📐 3D Rendering, BIM, CAD, VFX &amp; AI Software Supported (15+)</strong>
+          <p style="font-size:0.79rem; color:var(--muted); margin:4px 0 8px;">Run large 3D assemblies, rendering engines, 4K/6K timelines, and AI workloads on Cloud PC via Headscale (BYOL):</p>
+          <div id="software-catalog-list" class="offer-pills"></div>
+        </div>
+        <div class="cred-box" style="margin-top:0;">
+          <strong style="color:#fcd34d; font-size:0.9rem;">🎮 High-Graphics 3D Games for Productivity &amp; Cafes (15+)</strong>
+          <p style="font-size:0.79rem; color:var(--muted); margin:4px 0 8px;">Dedicated graphics card &amp; DDR5 support for gaming cafes and 3D gamers (BYOL game accounts/licenses):</p>
+          <div id="games-catalog-list" class="offer-pills"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ACTIVE OFFERS & PROMOCODES SHOWCASE -->
     <div id="public-offers-card" class="card" style="border-color:rgba(16,185,129,0.4);">
       <div class="card-title">
-        <span>🏷️ Special Offers & Active Promocodes</span>
-        <span style="font-size:0.78rem; color:#6ee7b7;">Select a promocode and click Update on your PC count to refresh your billable total</span>
+        <span>🏷️ Special Offers &amp; Active Promocodes</span>
+        <span style="font-size:0.78rem; color:#6ee7b7;">Select a promocode and click Update on your PC count (min. 5) to refresh your billable total</span>
       </div>
       <div id="user-offers-grid" class="offers-grid">
         <div class="offer-box">
           <div>
             <span class="badge badge-active">🎁 Launch Offer</span>
-            <div style="font-weight:700; margin-top:6px;">2-Hour Free Workstation Trial</div>
-            <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">Sign up free and test CAD/3D performance over Headscale & RDP before committing.</p>
+            <div style="font-weight:700; margin-top:6px;">2-Hour Free Trial</div>
+            <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">Sign up free and test 3D, AI, or gaming performance over Headscale before committing (min. 5 users/plan).</p>
           </div>
           <div style="font-size:0.78rem; color:#fcd34d;">Code: <span class="promo-chip-code">TRIAL2H</span></div>
         </div>
       </div>
     </div>
 
-    <!-- TEAM, ENTERPRISE & LONG-TERM PLAN TIERS -->
+    <!-- TEAM, ENTERPRISE & LONG-TERM PLAN TIERS (MIN 5 USERS) -->
     <div id="rental-tiers-showcase" class="tier-grid">
       <div class="tier-card">
         <div>
-          <span class="tier-tag">👥 Team Starter</span>
-          <div class="tier-title">Team Rental Plan</div>
-          <div class="tier-sub">5 to 9 PCs • 30-Day Monthly Cycle</div>
+          <span class="tier-tag">👥 Team Starter • Min. 5 Users</span>
+          <div class="tier-title">Team Cloud PC Plan</div>
+          <div class="tier-sub">5 to 9 Cloud PCs • 30-Day Monthly Cycle</div>
           <ul class="tier-list">
-            <li>✅ Minimum 5 Dedicated Remote PCs</li>
-            <li>✅ Isolated Headscale & RDP Access</li>
-            <li>✅ Ready for E3D, SP3D, Tekla, SDS/2, AutoCAD & Bluebeam (BYOL)</li>
+            <li>✅ Minimum 5 Users / Cloud PCs</li>
+            <li>✅ Headscale Network Access</li>
+            <li>✅ DDR5 RAM, Fast CPU &amp; High GPU (BYOL)</li>
             <li>✅ 2-Hour Free Trial for New Sign-Ups</li>
           </ul>
         </div>
-        <button type="button" class="btn-outline btn-sm" style="width:100%;" onclick="selectRentalTier('Team Rental (5 PCs)', 5, 30)">Select Team Plan (5 PCs)</button>
+        <button type="button" class="btn-outline btn-sm" style="width:100%;" onclick="selectRentalTier('Team Cloud PC (5 PCs)', 5, 30)">Select Team Plan (5 PCs)</button>
       </div>
 
       <div class="tier-card featured">
         <div>
-          <span class="tier-tag">🏢 Most Popular • Enterprise</span>
-          <div class="tier-title">Enterprise Bulk Plan</div>
-          <div class="tier-sub">10 to 25+ PCs • High-Concurrency Nodes</div>
+          <span class="tier-tag">🏢 Most Popular • Studio &amp; Cafe</span>
+          <div class="tier-title">Enterprise &amp; Cafe Bulk Plan</div>
+          <div class="tier-sub">10 to 25+ Cloud PCs • High-Concurrency Nodes</div>
           <ul class="tier-list">
-            <li>✅ 10+ Dedicated Workstation Nodes</li>
-            <li>✅ Custom CPU / 64GB–128GB RAM / RTX GPU</li>
-            <li>✅ Priority Reboot & Fast Support</li>
-            <li>✅ Eligible for Volume Discounts & Promocodes</li>
+            <li>✅ 10+ Dedicated Cloud PC Nodes</li>
+            <li>✅ Custom CPU / High DDR5 RAM / RTX GPU</li>
+            <li>✅ Built for Studios, AI &amp; Gaming Cafes</li>
+            <li>✅ Eligible for Volume Discounts &amp; Promocodes</li>
           </ul>
         </div>
-        <button type="button" class="btn-primary btn-sm" style="width:100%;" onclick="selectRentalTier('Enterprise Bulk (10 PCs)', 10, 30)">Select Enterprise Plan (10 PCs)</button>
+        <button type="button" class="btn-primary btn-sm" style="width:100%;" onclick="selectRentalTier('Enterprise & Cafe Bulk (10 PCs)', 10, 30)">Select Enterprise Plan (10 PCs)</button>
       </div>
 
       <div class="tier-card longterm">
         <div>
           <span class="tier-tag">📅 Best Value • Long-Term</span>
           <div class="tier-title">Long-Term Contract</div>
-          <div class="tier-sub">3+ Months • Reserved Hardware</div>
+          <div class="tier-sub">3+ Months • Min. 5 Users</div>
           <ul class="tier-list">
-            <li>✅ Minimum 5 PCs Locked for 90+ Days</li>
-            <li>✅ Dedicated Reserved Server Hardware</li>
-            <li>✅ Priority Hardware & Software Upgrades</li>
+            <li>✅ Minimum 5 Cloud PCs Locked for 90+ Days</li>
+            <li>✅ Low Downtime &amp; High Connectivity</li>
+            <li>✅ Priority Hardware &amp; Node Allocation</li>
             <li>✅ +2 Bonus Days Per Referred Friend</li>
           </ul>
         </div>
         <button type="button" class="btn-warn btn-sm" style="width:100%;" onclick="selectRentalTier('Long-Term (3+ Months / 5+ PCs)', 5, 90)">Select Long-Term Plan</button>
       </div>
+    </div>
+
+    <!-- INTERACTIVE FAQ SECTION -->
+    <div id="public-faq-card" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <div class="card-title">
+        <span>❓ Frequently Asked Questions — Cloud PC via Headscale</span>
+        <span style="font-size:0.78rem; color:#67e8f9;">5-User Minimum • BYOL • AI • Video • Gaming Cafes</span>
+      </div>
+      <div id="faq-accordion-list"></div>
     </div>
 
     <!-- HIGHLIGHTED ADMIN BROADCAST BANNER -->
@@ -421,7 +467,7 @@
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <label style="margin-bottom:0;">Password</label>
-              <button type="button" class="link-btn" onclick="openForgotPasswordModal()">Forgot Password (OTP)?</button>
+              <button type="button" class="link-btn" onclick="openForgotPasswordModal()">Forgot Password?</button>
             </div>
             <div class="pw-wrap" style="margin-top:4px;">
               <input type="password" id="signin-password" required placeholder="Enter your password" />
@@ -441,9 +487,9 @@
             <input type="email" id="signup-email" required placeholder="you@example.com" />
           </div>
           <div class="form-group">
-            <label>Create Password (min 6 characters) *</label>
+            <label>Create Strong Password (min 8 characters) *</label>
             <div class="pw-wrap">
-              <input type="password" id="signup-password" required minlength="6" placeholder="Create a strong password" />
+              <input type="password" id="signup-password" required minlength="8" placeholder="Create a strong password" />
               <button type="button" class="pw-toggle" onclick="togglePw('signup-password')">👁️</button>
             </div>
           </div>
@@ -457,7 +503,7 @@
           </div>
           <div class="grid-2" style="gap:10px;">
             <div class="form-group">
-              <label>Initial PC Count (Default 0 • Min. 5 for Plan)</label>
+              <label>Initial PC Count (Default 0 • Min. 5 Users)</label>
               <input type="number" id="signup-pccount" min="0" max="200" value="0" />
             </div>
             <div class="form-group">
@@ -468,28 +514,35 @@
 
           <div id="kyc-signup-fields" class="hidden">
             <div class="form-group">
-              <label>ID / Reference Number *</label>
-              <input type="text" id="signup-aadhaar" maxlength="16" placeholder="Enter ID reference" />
+              <label>Company / ID Reference Number *</label>
+              <input type="text" id="signup-aadhaar" maxlength="24" placeholder="Enter company or ID reference" />
             </div>
             <div class="form-group">
-              <label>Digital ID Proof (Image or PDF — Auto-Compressed) *</label>
-              <input type="file" id="signup-proof" accept="image/*,.pdf" />
+              <label>Verification Document (JPG, PNG, WEBP, or PDF — Auto-Compressed) *</label>
+              <input type="file" id="signup-proof" accept="image/jpeg,image/png,image/webp,.pdf" />
               <small style="color:var(--muted); font-size:0.74rem;">Images auto-compressed; max 750 KB.</small>
             </div>
           </div>
 
-          <button type="submit" class="btn-primary" style="width:100%;">Create Account & Unlock 2-Hr Trial</button>
+          <div class="form-group" style="margin-top:6px;">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:#cbd5e1;">
+              <input type="checkbox" id="signup-terms-agree" required style="width:auto; min-height:auto; margin-top:3px;" />
+              <span>I agree to the <button type="button" class="link-btn" onclick="openTermsModal()">Terms &amp; Conditions</button>, minimum 5-user rule, Headscale usage, and BYOL license responsibility.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;">Create Account &amp; Unlock 2-Hr Trial</button>
         </form>
         <p id="auth-msg" style="margin-top:12px; font-size:0.84rem; color:var(--warning); text-align:center;"></p>
       </div>
 
-      <!-- Custom PC Quote Builder -->
+      <!-- Custom Cloud PC Quote Builder -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
           <div>
-            <div style="font-size:1.05rem; font-weight:700;">🛠️ Custom PC Rental Quote Builder</div>
+            <div style="font-size:1.05rem; font-weight:700;">🛠️ Custom Cloud PC Quote Builder (Min. 5 Users)</div>
             <p style="font-size:0.83rem; color:var(--muted); margin-top:3px;">
-              Configure specs & PC count (minimum 5 users) to get an instant quote via WhatsApp, SMS, or Email.
+              Configure specs &amp; user count (minimum 5 users) for 3D, AI, video, or gaming via Headscale (BYOL).
             </p>
           </div>
           <svg class="gpu-3d-svg" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -508,19 +561,19 @@
           <div class="form-group">
             <label>Processor (CPU)</label>
             <select id="q-cpu">
-              <option>AMD Ryzen 9 9950X / 7950X</option>
-              <option>Intel Core i9 / i7 High-Clock</option>
-              <option>AMD Ryzen 7 / 5 Workstation</option>
-              <option>Custom / Not Sure</option>
+              <option>High-Clock Desktop / Workstation CPU</option>
+              <option>Multi-Core AI &amp; 3D Render CPU</option>
+              <option>Esports &amp; Cafe High-FPS CPU</option>
+              <option>Custom Spec Request</option>
             </select>
           </div>
           <div class="form-group">
-            <label>RAM Memory</label>
+            <label>DDR5 RAM Memory</label>
             <select id="q-ram">
-              <option>32 GB DDR5</option>
-              <option selected>64 GB DDR5</option>
-              <option>128 GB DDR5</option>
-              <option>16 GB RAM</option>
+              <option>32 GB DDR5 High-Speed</option>
+              <option selected>64 GB DDR5 High-Speed</option>
+              <option>128 GB DDR5 High-Speed</option>
+              <option>16 GB DDR5 High-Speed</option>
             </select>
           </div>
         </div>
@@ -528,24 +581,24 @@
           <div class="form-group">
             <label>Graphics Card (GPU)</label>
             <select id="q-gpu">
-              <option>NVIDIA RTX 3060 12GB</option>
-              <option>NVIDIA RTX 3090 24GB / 4090</option>
-              <option>NVIDIA RTX 4060 / 4070</option>
-              <option>Standard Workstation GPU</option>
+              <option>High-VRAM 3D &amp; AI Graphics Card</option>
+              <option>Flagship 24GB+ Graphics Card</option>
+              <option>Cafe 3D Gaming Graphics Card</option>
+              <option>Custom GPU Requirement</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Number of PCs & Duration (Min. 5)</label>
+            <label>Users / Cloud PCs &amp; Duration (Min. 5)</label>
             <select id="q-dur">
-              <option value="Team Rental (5 PCs) — 30-Day Monthly">5 PCs (Team) — 30-Day Monthly</option>
-              <option value="Enterprise Bulk (10+ PCs) — 30-Day Monthly">10+ PCs (Enterprise) — 30-Day Monthly</option>
-              <option value="Long-Term (3+ Months / 5+ PCs)">Long-Term (3+ Months / 5+ PCs)</option>
+              <option value="Team Plan (5–9 Cloud PCs) — 30-Day Cycle">5–9 Cloud PCs (Team) — 30-Day Cycle</option>
+              <option value="Enterprise / Cafe Bulk (10+ Cloud PCs) — 30-Day Cycle">10+ Cloud PCs (Enterprise / Cafe) — 30-Day Cycle</option>
+              <option value="Long-Term Contract (3+ Months, Min. 5 Cloud PCs)">Long-Term (3+ Months, Min. 5 Cloud PCs)</option>
             </select>
           </div>
         </div>
         <div class="form-group">
-          <label>Required Software / Special Notes</label>
-          <input type="text" id="q-soft" placeholder="e.g., SDS/2, Tekla Structures, AutoCAD, AVEVA E3D..." />
+          <label>Your 3D / AI / Video Software or 3D Games (BYOL — User License)</label>
+          <input type="text" id="q-soft" placeholder="e.g., BIM, Tekla, SolidWorks, ComfyUI, EA Sports FC..." />
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-whatsapp" style="flex:1;" onclick="sendCustomQuote('wa')">🇮🇳 WhatsApp (+91)</button>
@@ -558,12 +611,11 @@
     <!-- CLIENT DASHBOARD -->
     <div id="client-dashboard" class="hidden">
 
-      <!-- PER-USER TIMER BANNER -->
       <div id="client-hourly-timer-card" class="timer-banner hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
           <div>
             <div style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.8px; color:#67e8f9; font-weight:800;">
-              ⏱️ Active Session / Machine Timer (<span id="client-timer-machine">Machine Assigned</span>)
+              ⏱️ Active Cloud PC Timer (<span id="client-timer-machine">Assigned Cloud PC</span>)
             </div>
             <div id="client-digital-clock" class="digital-clock">102h 00m 00s</div>
             <div id="client-timer-meta" style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;">
@@ -571,33 +623,31 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a id="client-timer-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">🇮🇳 Request Timer Renewal (WhatsApp)</a>
+            <a id="client-timer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 Request Timer Renewal (WhatsApp)</a>
             <a id="client-timer-sms-btn" href="#" class="btn btn-outline btn-sm">🇺🇸 SMS Renewal</a>
           </div>
         </div>
         <div id="client-timer-custom-msg" class="timer-custom-msg hidden"></div>
       </div>
 
-      <!-- Verification / Service Activation Banner -->
       <div id="client-verify-alert" class="card hidden" style="border-color:var(--warning); background:rgba(245,158,11,0.08);">
-        <strong id="verify-alert-title" style="color:var(--warning);">⏳ Awaiting Payment & Service Activation</strong>
+        <strong id="verify-alert-title" style="color:var(--warning);">⏳ Awaiting Payment &amp; Service Activation</strong>
         <p id="verify-alert-desc" style="font-size:0.87rem; color:var(--muted); margin-top:4px;">
           Your expiry countdown will start once your payment is received and activated by admin.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
           <button type="button" id="btn-request-service" class="btn-primary btn-sm" onclick="requestServiceActivation()">🚀 Request Service Activation</button>
-          <a id="btn-wa-verify-nudge" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
+          <a id="btn-wa-verify-nudge" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
           <a id="btn-sms-verify-nudge" href="#" class="btn btn-outline btn-sm">🇺🇸 SMS (+1)</a>
         </div>
       </div>
 
-      <!-- 2-Hour Free Trial Card -->
       <div id="client-trial-card" class="card" style="border-color:rgba(16,185,129,0.45); background:linear-gradient(90deg, rgba(16,185,129,0.12), rgba(19,27,46,0.94));">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
           <div>
-            <strong style="color:#6ee7b7; font-size:0.98rem;">🎁 Exclusive Member Perk: 2-Hour Free Workstation Trial</strong>
+            <strong style="color:#6ee7b7; font-size:0.98rem;">🎁 Exclusive Member Perk: 2-Hour Free Trial</strong>
             <p id="client-trial-sub" style="font-size:0.84rem; color:var(--muted); margin-top:2px;">
-              Test our low-latency Headscale + RDP workstation with your CAD/3D files free for 2 hours before paying for your monthly plan.
+              Test Headscale connectivity, DDR5 speed, and graphics performance with your own 3D, AI, video, or gaming setup (BYOL) before paying.
             </p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -607,22 +657,21 @@
         </div>
       </div>
 
-      <!-- Subscription, Multi-PC Pricing, Promocode & Renewal Countdown -->
       <div class="card">
         <div class="card-title">
-          <span>⏳ Rental Period, PC Quantity & Renewal Status <span id="disp-selected-tier" class="badge badge-active" style="margin-left:6px;">Not Selected</span></span>
+          <span>⏳ Plan Period, User/PC Count &amp; Renewal Status <span id="disp-selected-tier" class="badge badge-active" style="margin-left:6px;">Not Selected</span></span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <span id="verify-badge" class="badge badge-warn">Not Activated</span>
             <span id="status-badge" class="badge badge-warn">Default: 0 PCs</span>
-            <button type="button" id="btn-sos-reboot" class="btn-danger btn-sm" onclick="triggerRebootSOS()">🚨 PC Frozen / Need Reboot</button>
+            <button type="button" id="btn-sos-reboot" class="btn-danger btn-sm" onclick="triggerRebootSOS()">🚨 Cloud PC Frozen / Need Reboot</button>
           </div>
         </div>
 
         <div class="grid-4">
           <div class="stat">
-            <div class="stat-label">Per-PC Rate & Discount</div>
+            <div class="stat-label">Per-PC Rate &amp; Discount</div>
             <div class="stat-value" id="disp-unit-rate">₹0</div>
-            <div id="disp-discount-note" style="font-size:0.75rem; color:var(--success); margin-top:2px;">Enter PC count (min 5) & click Update</div>
+            <div id="disp-discount-note" style="font-size:0.75rem; color:var(--success); margin-top:2px;">Enter PC count (min 5) &amp; click Update</div>
           </div>
           <div class="stat">
             <div class="stat-label">PC Count (Default 0 • Min. 5)</div>
@@ -630,12 +679,12 @@
               <input type="number" id="client-pc-qty" min="0" max="200" value="0" style="width:78px; padding:6px 8px; font-weight:800; font-size:1.05rem;" />
               <button type="button" class="btn-primary btn-sm" onclick="updateClientPcQty()">Update</button>
             </div>
-            <div style="font-size:0.73rem; color:var(--muted); margin-top:3px;">Default 0 • Min. 5 PCs when updating</div>
+            <div style="font-size:0.73rem; color:var(--muted); margin-top:3px;">Default 0 • Min. 5 users/PCs per plan</div>
           </div>
           <div class="stat" style="border-color:var(--primary);">
             <div class="stat-label" id="disp-bill-label">Billable Price (After Update)</div>
             <div class="stat-value" id="disp-total-payable" style="color:#60a5fa;">₹0</div>
-            <div id="disp-calc-breakdown" style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Set PC count (min 5) & click Update</div>
+            <div id="disp-calc-breakdown" style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Set PC count (min 5) &amp; click Update</div>
           </div>
           <div class="stat">
             <div class="stat-label">Balance Days Remaining</div>
@@ -644,7 +693,6 @@
           </div>
         </div>
 
-        <!-- Promocode Selector on User Side (Updates Price on Selection / Update) -->
         <div class="cred-box" style="margin-top:14px;">
           <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
             <div style="flex:1; min-width:210px;">
@@ -665,10 +713,9 @@
           <div id="client-promo-feedback" style="font-size:0.8rem; color:#6ee7b7; margin-top:6px;"></div>
         </div>
 
-        <!-- Installment / Balance Breakdown Card (Shown when service is active or partial payment exists) -->
         <div id="client-installment-card" class="cred-box hidden" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.06);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <strong style="color:#fcd34d; font-size:0.92rem;">💰 Service Balance & Installment Breakdown</strong>
+            <strong style="color:#fcd34d; font-size:0.92rem;">💰 Service Balance &amp; Installment Breakdown</strong>
             <button type="button" id="btn-request-part-payment" class="btn-warn btn-sm hidden" onclick="openPartPaymentRequestModal()">📝 Request Part Payment</button>
           </div>
           <div class="grid-4" style="gap:10px;">
@@ -703,9 +750,8 @@
       </div>
 
       <div class="grid-2">
-        <!-- Payment, Receipt Summary & Proof Upload -->
         <div class="card">
-          <div class="card-title">💳 Payment, Receipt Summary & Proof Upload</div>
+          <div class="card-title">💳 Payment, Receipt Summary &amp; Proof Upload</div>
           <div id="inr-upi-section">
             <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
               Displayed amount: <strong id="qr-amount-label" style="color:var(--text);">₹0</strong> (<strong id="qr-qty-label" style="color:var(--text);">0 PCs</strong>). After paying, view your receipt summary, upload your payment receipt proof, and intimate admin.
@@ -731,7 +777,6 @@
             </div>
           </div>
 
-          <!-- Live Payment Summary Receipt Box -->
           <div class="cred-box" style="border-color:rgba(59,130,246,0.45);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:0.86rem; color:#93c5fd;">🧾 Payment Summary Receipt</strong>
@@ -740,7 +785,6 @@
             <div id="receipt-summary-lines" style="font-size:0.81rem; color:#cbd5e1; margin-top:6px;"></div>
           </div>
 
-          <!-- User Upload Payment Receipt (Append-Only + Auto-Compressed) -->
           <div class="cred-box">
             <strong style="font-size:0.85rem; color:#6ee7b7;">📤 Upload Payment Receipt Proof (Locked Once Submitted)</strong>
             <p style="font-size:0.75rem; color:var(--muted); margin-top:2px;">
@@ -748,7 +792,7 @@
             </p>
             <div class="grid-2" style="gap:8px; margin-top:8px;">
               <input type="text" id="user-receipt-note" placeholder="Ref / UTR / Note (e.g., UPI Ref 12345)" />
-              <input type="file" id="user-receipt-file" accept="image/*,.pdf" />
+              <input type="file" id="user-receipt-file" accept="image/jpeg,image/png,image/webp,.pdf" />
             </div>
             <button type="button" class="btn-primary btn-sm" style="margin-top:8px;" onclick="uploadUserPaymentReceipt()">➕ Submit / Add Extra Receipt</button>
 
@@ -756,59 +800,58 @@
           </div>
 
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <a id="btn-wa-renew" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;">🇮🇳 WhatsApp (+91)</a>
+            <a id="btn-wa-renew" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="flex:1;">🇮🇳 WhatsApp (+91)</a>
             <a id="btn-sms-renew-us" href="#" class="btn btn-primary" style="flex:1;">🇺🇸 SMS (+1)</a>
             <a id="btn-email-renew" href="#" class="btn btn-outline" style="flex:1;">✉️ Email</a>
           </div>
         </div>
 
-        <!-- Assigned PC Specs + Headscale IP + Hidden XXXX Port + Quick Guide -->
         <div class="card">
-          <div class="card-title">🖥️ Your Assigned PC & Headscale / RDP Login</div>
+          <div class="card-title">🖥️ Your Assigned Cloud PC &amp; Headscale Login</div>
           <div class="spec-row"><span class="spec-key">Processor (CPU)</span><strong id="spec-cpu">Pending Assignment</strong></div>
-          <div class="spec-row"><span class="spec-key">Memory (RAM)</span><strong id="spec-ram">--</strong></div>
-          <div class="spec-row"><span class="spec-key">Graphics (GPU)</span><strong id="spec-gpu">--</strong></div>
+          <div class="spec-row"><span class="spec-key">DDR5 Memory (RAM)</span><strong id="spec-ram">--</strong></div>
+          <div class="spec-row"><span class="spec-key">Graphics Card (GPU)</span><strong id="spec-gpu">--</strong></div>
           <div class="spec-row"><span class="spec-key">Storage</span><strong id="spec-storage">--</strong></div>
-          <div class="spec-row"><span class="spec-key">Installed Software</span><strong id="spec-notes">--</strong></div>
+          <div class="spec-row"><span class="spec-key">BYOL Software / Game Notes</span><strong id="spec-notes">--</strong></div>
 
           <div class="cred-box">
-            <div style="font-size:0.75rem; color:#60a5fa; font-weight:700; margin-bottom:6px; text-transform:uppercase;">🔐 Headscale & RDP Connection Credentials</div>
+            <div style="font-size:0.75rem; color:#60a5fa; font-weight:700; margin-bottom:6px; text-transform:uppercase;">🔐 Headscale Connection Credentials</div>
             <div class="spec-row">
-              <span class="spec-key">Headscale / RDP IP</span>
-              <span><strong id="rdp-ip" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('rdp-ip')">Copy</button></span>
+              <span class="spec-key">Headscale IP</span>
+              <span><strong id="hs-ip" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('hs-ip')">Copy</button></span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Connection / RDP Port</span>
+              <span class="spec-key">Headscale / Session Port</span>
               <span>
-                <strong id="rdp-port" data-port="" style="font-family:monospace; color:#fcd34d;">XXXX</strong>
-                <button type="button" id="btn-toggle-port" class="btn-outline btn-sm" onclick="toggleRdpPort()">Show Port</button>
-                <button type="button" class="btn-outline btn-sm" onclick="copyRdpPort()">Copy</button>
+                <strong id="hs-port" data-port="" style="font-family:monospace; color:#fcd34d;">XXXX</strong>
+                <button type="button" id="btn-toggle-port" class="btn-outline btn-sm" onclick="toggleHsPort()">Show Port</button>
+                <button type="button" class="btn-outline btn-sm" onclick="copyHsPort()">Copy</button>
               </span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">RDP Username</span>
-              <span><strong id="rdp-user" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('rdp-user')">Copy</button></span>
+              <span class="spec-key">Session Username</span>
+              <span><strong id="hs-user" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('hs-user')">Copy</button></span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">RDP Password</span>
+              <span class="spec-key">Session Password</span>
               <span>
-                <strong id="rdp-pass" data-secret="" style="font-family:monospace;">••••••••</strong>
-                <button type="button" class="btn-outline btn-sm" onclick="toggleRdpPass()">Show</button>
-                <button type="button" class="btn-outline btn-sm" onclick="copyRdpPass()">Copy</button>
+                <strong id="hs-pass" data-secret="" style="font-family:monospace;">••••••••</strong>
+                <button type="button" class="btn-outline btn-sm" onclick="toggleHsPass()">Show</button>
+                <button type="button" class="btn-outline btn-sm" onclick="copyHsPass()">Copy</button>
               </span>
             </div>
           </div>
 
           <details class="guide-dropdown">
             <summary>
-              <span>📘 Headscale & RDP Connection Quick-Guide</span>
+              <span>📘 Headscale Connection Quick-Guide (BYOL)</span>
               <span>▼</span>
             </summary>
             <ol style="margin-top:8px; padding-left:18px; font-size:0.81rem; color:#cbd5e1; line-height:1.55;">
-              <li>Connect your local machine to the assigned <strong>Headscale</strong> network/tailnet so your node can reach the workstation IP.</li>
-              <li>Click <strong>Show Port</strong> above to reveal your assigned connection port (hidden as <code>XXXX</code> by default).</li>
-              <li>Open <strong>Remote Desktop Connection (mstsc)</strong> and enter <code>&lt;IP&gt;:&lt;Port&gt;</code> (or the IP if standard port is used).</li>
-              <li>Sign in with your <strong>RDP Username</strong> and <strong>RDP Password</strong>, then launch your CAD/3D tools.</li>
+              <li>Join your assigned <strong>Headscale</strong> tailnet so your device can reach your Cloud PC IP with low latency.</li>
+              <li>Click <strong>Show Port</strong> above to view your assigned port (hidden as <code>XXXX</code> by default).</li>
+              <li>Connect to your Cloud PC over Headscale using your <strong>Session Username</strong> and <strong>Session Password</strong>.</li>
+              <li>Sign in with your own software or game licenses (<strong>BYOL</strong>) to run 3D rendering, AI workflows, 4K/6K video, or 3D games.</li>
             </ol>
           </details>
         </div>
@@ -819,24 +862,24 @@
           <div class="card-title">💬 Post Requirement / Request Support</div>
           <div id="client-msg-list" class="msg-list"></div>
           <form onsubmit="submitRequirement(event)" style="display:flex; gap:8px;">
-            <input type="text" id="req-input" required placeholder="Need software install, spec upgrade, or help? Type here..." />
+            <input type="text" id="req-input" required placeholder="Need Headscale help, spec upgrade, or support? Type here..." />
             <button type="submit" class="btn-primary">Send</button>
           </form>
           <div id="post-msg-wa-prompt" class="hidden" style="margin-top:10px; background:rgba(37,211,102,0.12); border:1px solid var(--whatsapp); padding:9px 12px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:0.82rem;">✅ Posted! Notify admin directly:</span>
             <div style="display:flex; gap:6px;">
-              <a id="post-msg-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp</a>
+              <a id="post-msg-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp</a>
               <a id="post-msg-sms-link" href="#" class="btn btn-primary btn-sm">🇺🇸 SMS</a>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">🧾 Past Payments, Receipts & Referral Rewards</div>
+          <div class="card-title">🧾 Past Payments, Receipts &amp; Referral Rewards</div>
 
           <details class="history-dropdown" open>
             <summary>
-              <span>📂 Past Payments, Trials & History (<span id="hist-count">0</span>)</span>
+              <span>📂 Past Payments, Trials &amp; History (<span id="hist-count">0</span>)</span>
               <span>▼</span>
             </summary>
             <div class="table-wrap" style="margin-top:10px; max-height:200px; overflow-y:auto;">
@@ -862,7 +905,7 @@
       </div>
     </div>
 
-    <!-- ADMIN DASHBOARD (Visible ONLY to mohanrajramesh4030@gmail.com) -->
+    <!-- ADMIN DASHBOARD -->
     <div id="admin-dashboard" class="hidden">
       <div class="card" style="border-color:var(--primary);">
         <div class="card-title">
@@ -875,7 +918,7 @@
 
         <div class="grid-4">
           <div>
-            <label><strong>📢 Highlighted Notice & Popout</strong></label>
+            <label><strong>📢 Highlighted Notice &amp; Popout</strong></label>
             <div style="display:flex; gap:6px; margin-top:6px;">
               <input type="text" id="admin-broadcast-input" placeholder="Pops up live on all client screens..." />
               <button type="button" class="btn-primary btn-sm" onclick="saveBroadcast()">Post</button>
@@ -887,7 +930,7 @@
             <label><strong>🪪 Sign-Up Proof Toggle</strong></label>
             <div class="switch-row" style="margin-top:6px;">
               <div>
-                <div style="font-size:0.84rem; font-weight:600;">ID & Proof</div>
+                <div style="font-size:0.84rem; font-weight:600;">ID &amp; Proof</div>
                 <div style="font-size:0.72rem; color:var(--muted);" id="kyc-status-label">Currently OFF</div>
               </div>
               <label class="switch">
@@ -901,7 +944,7 @@
             <label><strong>🟢 Server Status (Popout)</strong></label>
             <div class="switch-row" style="margin-top:6px;">
               <div>
-                <div style="font-size:0.84rem; font-weight:600;" id="sys-toggle-title">All PCs Online</div>
+                <div style="font-size:0.84rem; font-weight:600;" id="sys-toggle-title">All Cloud PCs Online</div>
                 <div style="font-size:0.72rem; color:var(--muted);">Status alert</div>
               </div>
               <label class="switch">
@@ -927,10 +970,9 @@
         </div>
       </div>
 
-      <!-- ADMIN OFFERS & PROMOCODES MANAGER -->
       <div class="card" style="border-color:rgba(16,185,129,0.5);">
         <div class="card-title">
-          <span>🏷️ Offers & Promocodes Manager (Add, Edit & Save)</span>
+          <span>🏷️ Offers &amp; Promocodes Manager (Add, Edit &amp; Save)</span>
           <span style="font-size:0.78rem; color:var(--muted);">Active promocodes can be chosen by users on the payment section</span>
         </div>
 
@@ -993,10 +1035,9 @@
         </div>
       </div>
 
-      <!-- PER-USER TIMER, UPDATE TIME, RESET TIME & PER-USER MESSAGE CONTROL PANEL -->
       <div class="card" style="border-color:rgba(34, 211, 238, 0.55);">
         <div class="card-title">
-          <span>⏱️ Per-User Timer, Update Time, Reset Time & Direct User Message (Default: <span id="disp-default-hours">102</span>h)</span>
+          <span>⏱️ Per-User Timer, Update Time, Reset Time &amp; Direct User Message (Default: <span id="disp-default-hours">102</span>h)</span>
           <span style="font-size:0.78rem; color:var(--muted);">Updates reflect live on each user's dashboard</span>
         </div>
 
@@ -1011,12 +1052,12 @@
           </div>
 
           <div class="cred-box" style="margin-top:0; grid-column: span 2;">
-            <label><strong>🖥️ Per-User Timer, Custom Renewal Hours ("Update Time") & Direct Message</strong></label>
+            <label><strong>🖥️ Per-User Timer, Custom Renewal Hours ("Update Time") &amp; Direct Message</strong></label>
             <div class="grid-3" style="gap:8px; margin-top:6px;">
               <select id="timer-target-uid" onchange="loadUserTimerFieldsToForm(this.value)">
                 <option value="">-- Select User / ID --</option>
               </select>
-              <input type="text" id="timer-machine-name" placeholder="Machine Name / ID (e.g., WS-NODE-01)" />
+              <input type="text" id="timer-machine-name" placeholder="Cloud PC Name / ID (e.g., NODE-01)" />
               <input type="number" id="timer-custom-hours-inp" min="1" max="9999" placeholder="Custom Hours (e.g. 102 or 72)" />
             </div>
 
@@ -1044,9 +1085,9 @@
           <table>
             <thead>
               <tr>
-                <th>User & Machine ID</th>
-                <th>Cycle & Visibility</th>
-                <th>Live Balance & Renewal Time</th>
+                <th>User &amp; Cloud PC ID</th>
+                <th>Cycle &amp; Visibility</th>
+                <th>Live Balance &amp; Renewal Time</th>
                 <th>Direct User Message</th>
                 <th>Quick Per-User Controls</th>
               </tr>
@@ -1058,19 +1099,18 @@
         </div>
       </div>
 
-      <!-- MANAGE CLIENTS TABLE -->
       <div class="card">
         <div class="card-title">
-          <span>👥 Client Management, Passwords, Part Payment Toggle, Receipts & Headscale/RDP</span>
+          <span>👥 Client Management, Part Payment Toggle, Receipts &amp; Headscale</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Client, Password & Referral</th>
-                <th>Service Status, Trial & SOS</th>
-                <th>PC Qty (1+), Rate, Part Pay & Expiry</th>
-                <th>PC Specs, Port & Headscale/RDP</th>
+                <th>Client &amp; Referral</th>
+                <th>Service Status, Trial &amp; SOS</th>
+                <th>PC Qty (5+), Rate, Part Pay &amp; Expiry</th>
+                <th>Cloud PC Specs, Port &amp; Headscale</th>
                 <th>Quick Actions</th>
               </tr>
             </thead>
@@ -1079,13 +1119,26 @@
         </div>
       </div>
 
-      <!-- CLIENT REQUIREMENTS & ADMIN REPLIES -->
       <div class="card">
-        <div class="card-title">📩 Client Requirements & Replies</div>
+        <div class="card-title">📩 Client Requirements &amp; Replies</div>
         <div id="admin-msg-list" class="msg-list" style="max-height:360px;"></div>
       </div>
     </div>
 
+  </div>
+
+  <!-- TERMS & CONDITIONS MODAL -->
+  <div id="terms-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <h3 style="margin-bottom:8px; color:#60a5fa;">📜 Terms &amp; Conditions — Lattice Cloud PC</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        Effective for all Cloud PC plans via Headscale (minimum 5 users per subscription, BYOL software/game licensing).
+      </p>
+      <div id="terms-content-list"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-primary btn-sm" onclick="closeTermsModal()">Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- POPOUT MODAL -->
@@ -1095,7 +1148,7 @@
       <p id="modal-body" style="font-size:0.92rem; color:var(--text); margin-bottom:18px; white-space:pre-line;"></p>
       <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
         <button type="button" id="modal-renew-timer-btn" class="btn-success btn-sm hidden" onclick="renewFromModal()">🔄 Reset Timer Now</button>
-        <a id="modal-wa-btn" href="https://wa.me/919790342116" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
+        <a id="modal-wa-btn" href="https://wa.me/919790342116" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
         <a href="sms:+19547512404" class="btn btn-primary btn-sm">🇺🇸 SMS (+1)</a>
         <a href="mailto:business@latticesteel.com" class="btn btn-outline btn-sm">✉️ Email</a>
         <button type="button" class="btn-outline btn-sm" onclick="closeModal()">Got It</button>
@@ -1103,43 +1156,21 @@
     </div>
   </div>
 
-  <!-- FORGOT PASSWORD + EMAIL OTP RESET MODAL -->
+  <!-- SECURE PASSWORD RESET MODAL (Firebase Signed Email Link) -->
   <div id="forgot-pw-modal" class="modal-backdrop hidden">
     <div class="modal">
-      <h3 style="margin-bottom:8px; color:#60a5fa;">🔐 Forgot Password — Email OTP Verification</h3>
+      <h3 style="margin-bottom:8px; color:#60a5fa;">🔐 Reset Account Password</h3>
       <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
-        Enter your registered email ID to receive a 6-digit OTP and reset your account password.
+        Enter your registered email address to receive a secure password reset link directly from Firebase Authentication.
       </p>
-
-      <div id="otp-step-1">
-        <div class="form-group">
-          <label>Registered Email Address *</label>
-          <input type="email" id="fp-email" placeholder="you@example.com" />
-        </div>
-        <div style="display:flex; gap:8px; justify-content:flex-end;">
-          <button type="button" class="btn-outline btn-sm" onclick="closeForgotPasswordModal()">Cancel</button>
-          <button type="button" class="btn-primary btn-sm" onclick="sendEmailOtp()">📧 Send OTP to Email</button>
-        </div>
+      <div class="form-group">
+        <label>Registered Email Address *</label>
+        <input type="email" id="fp-email" placeholder="you@example.com" />
       </div>
-
-      <div id="otp-step-2" class="hidden">
-        <div class="form-group">
-          <label>Enter 6-Digit OTP Sent to <strong id="fp-email-display"></strong> *</label>
-          <input type="text" id="fp-otp-input" maxlength="6" placeholder="123456" />
-        </div>
-        <div class="form-group">
-          <label>New Password (min 6 characters) *</label>
-          <input type="password" id="fp-new-password" minlength="6" placeholder="Enter new password" />
-        </div>
-        <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
-          <button type="button" class="btn-outline btn-sm" onclick="sendEmailOtp()">Resend OTP</button>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-outline btn-sm" onclick="closeForgotPasswordModal()">Cancel</button>
-            <button type="button" class="btn-success btn-sm" onclick="verifyOtpAndResetPassword()">✅ Verify OTP & Reset Password</button>
-          </div>
-        </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeForgotPasswordModal()">Cancel</button>
+        <button type="button" class="btn-primary btn-sm" onclick="sendSecurePasswordReset()">📧 Send Reset Link</button>
       </div>
-
       <p id="fp-status-msg" style="margin-top:12px; font-size:0.83rem; color:var(--warning);"></p>
     </div>
   </div>
@@ -1149,19 +1180,19 @@
     <div class="modal">
       <h3 style="margin-bottom:8px; color:#60a5fa;">🔑 Change Your Account Password</h3>
       <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
-        Update your login password anytime. If required by Firebase security, enter your current password.
+        Update your login password anytime (minimum 8 characters).
       </p>
       <div class="form-group">
-        <label>Current Password (optional unless re-auth needed)</label>
+        <label>Current Password (required if session is older)</label>
         <input type="password" id="cp-current-pass" placeholder="Enter current password" />
       </div>
       <div class="form-group">
-        <label>New Password (min 6 characters) *</label>
-        <input type="password" id="cp-new-pass" minlength="6" placeholder="Enter new password" />
+        <label>New Password (min 8 characters) *</label>
+        <input type="password" id="cp-new-pass" minlength="8" placeholder="Enter new password" />
       </div>
       <div class="form-group">
         <label>Confirm New Password *</label>
-        <input type="password" id="cp-confirm-pass" minlength="6" placeholder="Re-enter new password" />
+        <input type="password" id="cp-confirm-pass" minlength="8" placeholder="Re-enter new password" />
       </div>
       <p id="cp-status-msg" style="font-size:0.82rem; color:var(--warning); margin-bottom:10px;"></p>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -1200,7 +1231,7 @@
   <!-- ADMIN PARTIAL PAYMENT, DATES & DYNAMIC SCHEDULE MODAL -->
   <div id="admin-partpay-modal" class="modal-backdrop hidden">
     <div class="modal" style="max-width:720px;">
-      <h3 id="adm-pp-title" style="margin-bottom:10px; color:#fcd34d;">💰 Manage Partial Payment, Dates & Schedule</h3>
+      <h3 id="adm-pp-title" style="margin-bottom:10px; color:#fcd34d;">💰 Manage Partial Payment, Dates &amp; Schedule</h3>
       <input type="hidden" id="adm-pp-uid" />
 
       <div class="switch-row" style="margin-bottom:12px;">
@@ -1233,7 +1264,7 @@
 
       <div class="cred-box" style="margin-top:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-          <strong style="font-size:0.86rem; color:#93c5fd;">📅 Additional Part Payment Dates & Entries</strong>
+          <strong style="font-size:0.86rem; color:#93c5fd;">📅 Additional Part Payment Dates &amp; Entries</strong>
           <button type="button" class="btn-outline btn-sm" onclick="addInstallmentRow()">➕ Add Date Row</button>
         </div>
         <div class="table-wrap">
@@ -1248,7 +1279,7 @@
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
         <button type="button" class="btn-outline btn-sm" onclick="closeAdminPartPayModal()">Cancel</button>
-        <button type="button" class="btn-success btn-sm" onclick="saveAdminPartPayData()">💾 Save Partial Payment & Dates</button>
+        <button type="button" class="btn-success btn-sm" onclick="saveAdminPartPayData()">💾 Save Partial Payment &amp; Dates</button>
       </div>
     </div>
   </div>
@@ -1256,7 +1287,7 @@
   <!-- ADMIN RECEIPTS & PAYMENT PROOFS MODAL -->
   <div id="admin-receipts-modal" class="modal-backdrop hidden">
     <div class="modal" style="max-width:720px;">
-      <h3 id="adm-rcpt-title" style="margin-bottom:10px; color:#6ee7b7;">🧾 Client Payment Receipts & Proofs</h3>
+      <h3 id="adm-rcpt-title" style="margin-bottom:10px; color:#6ee7b7;">🧾 Client Payment Receipts &amp; Proofs</h3>
       <input type="hidden" id="adm-rcpt-uid" />
 
       <div class="table-wrap" style="max-height:240px; overflow-y:auto; margin-bottom:12px;">
@@ -1275,7 +1306,7 @@
           <div class="form-group"><label>Amount</label><input type="number" id="adm-rcpt-amt" value="0" /></div>
           <div class="form-group"><label>Ref / Note</label><input type="text" id="adm-rcpt-note" placeholder="UTR / Txn ID" /></div>
         </div>
-        <div class="form-group"><label>Receipt File (Image auto-compressed or PDF under 750 KB)</label><input type="file" id="adm-rcpt-file" accept="image/*,.pdf" /></div>
+        <div class="form-group"><label>Receipt File (JPG, PNG, WEBP auto-compressed or PDF under 750 KB)</label><input type="file" id="adm-rcpt-file" accept="image/jpeg,image/png,image/webp,.pdf" /></div>
         <button type="button" class="btn-primary btn-sm" onclick="adminUploadReceiptForClient()">Save Receipt</button>
       </div>
 
@@ -1288,7 +1319,7 @@
   <!-- VIEW FULL CLIENT DETAILS & PROOF MODAL (Admin) -->
   <div id="view-client-modal" class="modal-backdrop hidden">
     <div class="modal">
-      <h3 style="margin-bottom:12px;">👤 Full Client Details & Verification</h3>
+      <h3 style="margin-bottom:12px;">👤 Full Client Details &amp; Verification</h3>
       <div id="view-client-body" style="font-size:0.88rem;"></div>
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
         <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('view-client-modal').classList.add('hidden')">Close</button>
@@ -1299,7 +1330,7 @@
   <!-- ADMIN HISTORY MANAGER MODAL -->
   <div id="admin-history-modal" class="modal-backdrop hidden">
     <div class="modal" style="max-width:660px;">
-      <h3 id="hist-modal-title" style="margin-bottom:10px;">🧾 Manage Client Renewal & Trial History</h3>
+      <h3 id="hist-modal-title" style="margin-bottom:10px;">🧾 Manage Client Renewal &amp; Trial History</h3>
       <input type="hidden" id="hist-modal-uid" />
 
       <div class="table-wrap" style="max-height:220px; overflow-y:auto; margin-bottom:14px;">
@@ -1316,7 +1347,7 @@
         <div class="grid-3" style="gap:8px; margin-top:8px;">
           <div class="form-group"><label>Date</label><input type="date" id="new-hist-date" /></div>
           <div class="form-group"><label>Type / Label</label><input type="text" id="new-hist-label" placeholder="e.g., 30d Renewal or 2-Hr Trial" /></div>
-          <div class="form-group"><label>PC Count</label><input type="number" id="new-hist-pcs" value="5" min="1" /></div>
+          <div class="form-group"><label>PC Count</label><input type="number" id="new-hist-pcs" value="5" min="5" /></div>
         </div>
         <div class="grid-3" style="gap:8px;">
           <div class="form-group"><label>Amount Paid</label><input type="number" id="new-hist-amt" value="17500" /></div>
@@ -1335,7 +1366,7 @@
   <!-- ADD / EDIT CLIENT MODAL (Admin) -->
   <div id="edit-client-modal" class="modal-backdrop hidden">
     <div class="modal">
-      <h3 id="edit-modal-heading" style="margin-bottom:12px;">✏️ Edit Client Plan, Expiry & Headscale/RDP</h3>
+      <h3 id="edit-modal-heading" style="margin-bottom:12px;">✏️ Edit Client Plan, Expiry &amp; Headscale</h3>
       <input type="hidden" id="edit-uid" />
       <input type="hidden" id="edit-is-new" value="0" />
 
@@ -1345,7 +1376,7 @@
       </div>
       <div class="grid-2" style="gap:10px;">
         <div class="form-group"><label>Phone Number</label><input type="text" id="edit-phone" /></div>
-        <div class="form-group"><label>User Login Password (Account)</label><input type="text" id="edit-account-pass" placeholder="User created password" /></div>
+        <div class="form-group"><label>Admin Note / Label</label><input type="text" id="edit-account-pass" placeholder="Optional internal note" /></div>
       </div>
       <div class="grid-2" style="gap:10px;">
         <div class="form-group"><label>Current Address</label><input type="text" id="edit-address" /></div>
@@ -1369,7 +1400,7 @@
           </select>
         </div>
         <div class="form-group"><label>Per-PC Rate</label><input type="number" id="edit-rent" value="3500" /></div>
-        <div class="form-group"><label>PC Qty (Admin: 1+)</label><input type="number" id="edit-pccount" value="5" min="1" /></div>
+        <div class="form-group"><label>PC Qty (Min. 5)</label><input type="number" id="edit-pccount" value="5" min="5" /></div>
         <div class="form-group"><label>Discount (%)</label><input type="number" id="edit-discount" value="0" min="0" max="100" /></div>
       </div>
 
@@ -1381,21 +1412,21 @@
 
       <hr style="border-color:var(--border); margin:10px 0;" />
       <div class="grid-2" style="gap:10px;">
-        <div class="form-group"><label>CPU</label><input type="text" id="edit-cpu" placeholder="Ryzen 9 9950X" /></div>
-        <div class="form-group"><label>RAM</label><input type="text" id="edit-ram" placeholder="64GB DDR5" /></div>
+        <div class="form-group"><label>CPU</label><input type="text" id="edit-cpu" placeholder="High-Clock CPU" /></div>
+        <div class="form-group"><label>DDR5 RAM</label><input type="text" id="edit-ram" placeholder="64GB DDR5" /></div>
       </div>
       <div class="grid-2" style="gap:10px;">
-        <div class="form-group"><label>GPU</label><input type="text" id="edit-gpu" placeholder="RTX 3060 12GB" /></div>
+        <div class="form-group"><label>Graphics Card (GPU)</label><input type="text" id="edit-gpu" placeholder="High-VRAM GPU" /></div>
         <div class="form-group"><label>Storage</label><input type="text" id="edit-storage" placeholder="1TB NVMe SSD" /></div>
       </div>
-      <div class="form-group"><label>Installed Software</label><input type="text" id="edit-notes" placeholder="SDS/2, Tekla, AutoCAD" /></div>
+      <div class="form-group"><label>BYOL Notes</label><input type="text" id="edit-notes" placeholder="User-licensed 3D / AI / Video / Games" /></div>
 
       <hr style="border-color:var(--border); margin:10px 0;" />
       <div class="grid-4" style="gap:8px;">
-        <div class="form-group"><label>Headscale / RDP IP</label><input type="text" id="edit-rdp-ip" placeholder="100.64.0.x" /></div>
-        <div class="form-group"><label>Connection Port</label><input type="text" id="edit-rdp-port" placeholder="3389" /></div>
-        <div class="form-group"><label>RDP Username</label><input type="text" id="edit-rdp-user" placeholder="Administrator" /></div>
-        <div class="form-group"><label>RDP Password</label><input type="text" id="edit-rdp-pass" placeholder="Pass@123" /></div>
+        <div class="form-group"><label>Headscale IP</label><input type="text" id="edit-hs-ip" placeholder="100.64.0.x" /></div>
+        <div class="form-group"><label>Headscale Port</label><input type="text" id="edit-hs-port" placeholder="3389" /></div>
+        <div class="form-group"><label>Session Username</label><input type="text" id="edit-hs-user" placeholder="User" /></div>
+        <div class="form-group"><label>Session Password</label><input type="text" id="edit-hs-pass" placeholder="Pass@123" /></div>
       </div>
 
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
@@ -1406,50 +1437,22 @@
   </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20need%20help%20with%20my%20Rented%20PC." target="_blank" rel="noopener" class="wa-float">
+  <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20need%20help%20with%20my%20Cloud%20PC%20via%20Headscale." target="_blank" rel="noopener noreferrer" class="wa-float">
     💬 WhatsApp (+91)
   </a>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDHQkwAASTmkXQ-dCxcRedfX1pQ6AEl4G8",
-      authDomain: "remote-pc-rental.firebaseapp.com",
-      projectId: "remote-pc-rental",
-      storageBucket: "remote-pc-rental.firebasestorage.app",
-      messagingSenderId: "219094452898",
-      appId: "1:219094452898:web:2fc45b710ff9e2771025fb"
-    };
-
-    const EMAILJS_PUBLIC_KEY = "";
-    const EMAILJS_SERVICE_ID = "";
-    const EMAILJS_TEMPLATE_ID = "";
-
-    const ADMIN_EMAIL = "mohanrajramesh4030@gmail.com";
-    const BIZ_EMAIL = "business@latticesteel.com";
-    const UPI_ID = "9790342116@icici";
-    const WA_IN = "919790342116";
-    const SMS_US = "+19547512404";
-    const MIN_USER_PC_QTY = 5;
-
-    const TIMER_THRESHOLDS = [
-      { key: "24h", mins: 24 * 60, label: "24 Hours Before Expiry" },
-      { key: "12h", mins: 12 * 60, label: "12 Hours Before Expiry" },
-      { key: "8h",  mins: 8 * 60,  label: "8 Hours Before Expiry" },
-      { key: "4h",  mins: 4 * 60,  label: "4 Hours Before Expiry" },
-      { key: "2h",  mins: 2 * 60,  label: "2 Hours Before Expiry" },
-      { key: "1h",  mins: 1 * 60,  label: "1 Hour Before Expiry" },
-      { key: "30m", mins: 30,      label: "30 Min Before Expiry" },
-      { key: "15m", mins: 15,      label: "15 Min Before Expiry" },
-      { key: "exp", mins: 0,       label: "EXPIRED (Due for Renewal)" }
-    ];
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { renderCatalogAndTerms } from "./js/catalog-and-terms.js";
+    import {
+      db,
+      ADMIN_EMAIL,
+      WA_IN,
+      escapeHtml,
+      initAuthModule
+    } from "./js/core-and-auth.js";
+    import { initBillingAndReceipts } from "./js/billing-and-receipts.js";
+    import { initTimersAndAdmin } from "./js/timers-and-admin.js";
 
     let currentUser = null;
     let currentClientData = null;
@@ -1457,99 +1460,11 @@
     let showTimerToAll = false;
     let currentBroadcast = "";
     let lastSeenBroadcastId = null;
-    let cachedClients = {};
     let currentSysOnline = true;
     let lastSysStateSeen = null;
     let defaultTimerHours = 102;
-    let modalRenewTargetUid = null;
-    let revealedPasswords = {};
     let activeOffers = [];
     let activePromos = [];
-    let appliedPromoCode = "";
-    let draftInstallmentRows = [];
-
-    async function compressImageOrFileToDataUrl(file, maxWidth = 1280, quality = 0.72, maxFinalBytes = 750000) {
-      if (!file) return { dataUrl: "", fileName: "", wasCompressed: false };
-
-      if (!file.type || !file.type.startsWith("image/")) {
-        if (file.size > maxFinalBytes) {
-          throw new Error("File too large. Please upload a PDF/document under 750 KB.");
-        }
-        const rawDataUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-        return { dataUrl: rawDataUrl, fileName: file.name, wasCompressed: false };
-      }
-
-      const rawDataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-
-      const img = await new Promise((resolve, reject) => {
-        const el = new Image();
-        el.onload = () => resolve(el);
-        el.onerror = () => reject(new Error("Could not load image for compression."));
-        el.src = rawDataUrl;
-      });
-
-      let targetW = img.naturalWidth || img.width;
-      let targetH = img.naturalHeight || img.height;
-
-      if (targetW > maxWidth) {
-        targetH = Math.round((targetH * maxWidth) / targetW);
-        targetW = maxWidth;
-      }
-
-      const canvas = document.createElement("canvas");
-      canvas.width = targetW;
-      canvas.height = targetH;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, targetW, targetH);
-
-      let currentQuality = quality;
-      let compressedUrl = canvas.toDataURL("image/jpeg", currentQuality);
-
-      while (compressedUrl.length * 0.75 > maxFinalBytes && currentQuality > 0.35) {
-        currentQuality = Number((currentQuality - 0.1).toFixed(2));
-        compressedUrl = canvas.toDataURL("image/jpeg", currentQuality);
-      }
-
-      if (compressedUrl.length * 0.75 > maxFinalBytes) {
-        throw new Error("Compressed image is still too large. Please crop or pick a smaller image.");
-      }
-
-      const baseName = (file.name || "upload").replace(/\.[^.]+$/, "");
-      return {
-        dataUrl: compressedUrl,
-        fileName: `${baseName}.jpg`,
-        wasCompressed: true
-      };
-    }
-
-    let toastTimer = null;
-    function notifyStatus(msg) {
-      const el = document.getElementById("status-toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
-    }
-
-    function formatCountdown(msRemaining) {
-      if (msRemaining <= 0) return "00h 00m 00s (EXPIRED)";
-      const totalSec = Math.floor(msRemaining / 1000);
-      const hrs = Math.floor(totalSec / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      return `${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
-    }
 
     function shouldClientSeeTimer(d) {
       const t = d && d.hourlyTimer;
@@ -1560,11 +1475,32 @@
       return Boolean(t.active) || Boolean(showTimerToAll);
     }
 
+    function showModal(title, body, customWaUrl = null, renewUid = null) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      document.getElementById("modal-wa-btn").href = customWaUrl || `https://wa.me/${WA_IN}`;
+      const renewBtn = document.getElementById("modal-renew-timer-btn");
+      if (renewUid) {
+        renewBtn.textContent = `🔄 Reset +${defaultTimerHours}h Now`;
+        renewBtn.classList.remove("hidden");
+      } else {
+        renewBtn.classList.add("hidden");
+      }
+      document.getElementById("popout-modal").classList.remove("hidden");
+    }
+
+    window.closeModal = () => document.getElementById("popout-modal").classList.add("hidden");
+    window.openNoticePopout = () => {
+      if (currentBroadcast) showModal("📢 Important Update from Admin", currentBroadcast);
+    };
+    window.openTermsModal = () => document.getElementById("terms-modal").classList.remove("hidden");
+    window.closeTermsModal = () => document.getElementById("terms-modal").classList.add("hidden");
+
     function triggerSysStatusPopout(isOnline) {
       if (isOnline) {
         showModal(
-          "🟢 All Workstations Live & Online",
-          "All Lattice Remote PC workstations (Headscale / RDP connections) are live and running normally.\n\nWhatsApp, SMS & Calls: +919790342116 | SMS & Calls: +19547512404"
+          "🟢 All Cloud PCs Live & Online",
+          "All Lattice Cloud PC workstations over Headscale are live with low latency and high connectivity.\n\nWhatsApp, SMS & Calls: +919790342116 | SMS & Calls: +19547512404"
         );
       } else {
         showModal(
@@ -1574,382 +1510,100 @@
       }
     }
 
-    setInterval(() => {
-      triggerSysStatusPopout(currentSysOnline);
-    }, 5 * 60 * 1000);
+    renderCatalogAndTerms();
 
-    setInterval(() => {
-      const now = Date.now();
+    const billingApi = initBillingAndReceipts({
+      getCurrentUser: () => currentUser,
+      getCurrentClientData: () => currentClientData,
+      setCurrentClientData: (d) => { currentClientData = d; },
+      getActivePromos: () => activePromos,
+      getDefaultTimerHours: () => defaultTimerHours,
+      shouldClientSeeTimer,
+      showModal
+    });
 
-      if (currentClientData && shouldClientSeeTimer(currentClientData)) {
-        const t = currentClientData.hourlyTimer;
-        const remMs = t.expiresAt - now;
-        const clockEl = document.getElementById("client-digital-clock");
-        clockEl.textContent = formatCountdown(remMs);
-        if (remMs <= 0) {
-          clockEl.className = "digital-clock expired";
-        } else if (remMs <= 4 * 3600 * 1000) {
-          clockEl.className = "digital-clock warn";
-        } else {
-          clockEl.className = "digital-clock";
-        }
+    const adminApi = initTimersAndAdmin({
+      getCurrentUser: () => currentUser,
+      getCurrentClientData: () => currentClientData,
+      getDefaultTimerHours: () => defaultTimerHours,
+      setDefaultTimerHours: (v) => { defaultTimerHours = v; },
+      getActiveOffers: () => activeOffers,
+      setActiveOffers: (v) => { activeOffers = v; },
+      getActivePromos: () => activePromos,
+      setActivePromos: (v) => { activePromos = v; },
+      calcTotals: billingApi.calcTotals,
+      shouldClientSeeTimer,
+      showModal,
+      closeModal: window.closeModal,
+      onOffersOrPromosUpdated: () => {
+        renderPublicOffersGrid();
+        billingApi.syncPromoSelect();
+        if (currentClientData) billingApi.renderClientBillingAndReceipts(currentClientData);
       }
+    });
 
-      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        Object.entries(cachedClients).forEach(([uid, u]) => {
-          const t = u.hourlyTimer;
-          if (!t || !t.active || !t.expiresAt) return;
-
-          const remMs = t.expiresAt - now;
-          const cell = document.getElementById(`admin-timer-cell-${uid}`);
-          if (cell) {
-            const remHrs = (remMs / 3600000).toFixed(1);
-            const remDays = (remMs / 86400000).toFixed(2);
-            const expStr = new Date(t.expiresAt).toLocaleString();
-            cell.innerHTML = remMs <= 0
-              ? `<strong style="color:var(--danger);">EXPIRED — Due for Renewal</strong><br><small style="color:var(--muted);">Renewal: ${escapeHtml(expStr)}</small>`
-              : `<strong style="color:#22d3ee; font-family:monospace;">${formatCountdown(remMs)}</strong><br><small style="color:var(--muted);">Balance: ${remHrs}h (${remDays}d) • Renewal: ${escapeHtml(expStr)}</small>`;
-          }
-
-          const remMins = remMs / 60000;
-          const fired = t.notifiedMilestones || {};
-          for (const step of TIMER_THRESHOLDS) {
-            if (remMins <= step.mins && !fired[step.key]) {
-              fired[step.key] = true;
-              u.hourlyTimer.notifiedMilestones = fired;
-              updateDoc(doc(db, "users", uid), { [`hourlyTimer.notifiedMilestones.${step.key}`]: true }).catch(() => {});
-
-              const mLabel = t.machineName || u.name;
-              const remHrsTxt = (remMs / 3600000).toFixed(1);
-              const alertMsg = `⏱️ TIMER ALERT [${step.label}]\n\n• User: ${u.name} (${uid})\n• Machine / ID: ${mLabel}\n• Cycle: ${t.hours} Hours\n• Remaining: ${remMs <= 0 ? "EXPIRED — Renew Now!" : `${formatCountdown(remMs)} (${remHrsTxt} hrs)`}`;
-              const waForward = `https://wa.me/${WA_IN}?text=${encodeURIComponent(alertMsg)}`;
-
-              showModal(`⏱️ ${t.hours}h Timer Alert: ${step.label}`, alertMsg, waForward, uid);
-              break;
-            }
-          }
-        });
-      }
-    }, 1000);
-
-    function findPromoByCode(code) {
-      const normalized = String(code || "").trim().toUpperCase();
-      if (!normalized) return null;
-      return activePromos.find(p => p.active !== false && String(p.code || "").toUpperCase() === normalized) || null;
-    }
-
-    function hasExistingService(u) {
-      if (!u) return false;
-      const st = u.serviceStatus || "";
-      return st === "active" || !!u.expiryDate || Number(u.partialPaidAmount || 0) > 0;
-    }
-
-    function isUserQtyUpdated(u) {
-      if (!u) return false;
-      return Boolean(u.pcQtyUpdated) || (Number(u.pcCount || 0) >= MIN_USER_PC_QTY);
-    }
-
-    // Admin can use any PC count (1, 2, 3, 5+); user side defaults to 0 until user updates (min 5 for new request)
-    function calcTotals(u, isAdminView = false, promoCodeOverride = null) {
-      const rate = Number(u.rentAmount || 0);
-      const rawQty = Number(u.pcCount || 0);
-      const qty = isAdminView ? Math.max(1, rawQty || 1) : (isUserQtyUpdated(u) ? Math.max(MIN_USER_PC_QTY, rawQty) : 0);
-      const disc = Math.min(100, Math.max(0, Number(u.discountPercent || 0)));
-      const subtotal = rate * qty;
-      const discountAmt = Math.round((subtotal * disc) / 100);
-      const afterAdminDisc = Math.max(0, subtotal - discountAmt);
-
-      const codeToUse = promoCodeOverride !== null ? promoCodeOverride : (u.appliedPromoCode || appliedPromoCode || "");
-      const promo = findPromoByCode(codeToUse);
-      let promoDiscountAmt = 0;
-      if (promo && afterAdminDisc > 0) {
-        if (promo.type === "flat") {
-          promoDiscountAmt = Math.min(afterAdminDisc, Math.max(0, Number(promo.value || 0)));
-        } else {
-          const pct = Math.min(100, Math.max(0, Number(promo.value || 0)));
-          promoDiscountAmt = Math.round((afterAdminDisc * pct) / 100);
-        }
-      }
-
-      const finalTotal = Math.max(0, afterAdminDisc - promoDiscountAmt);
-      return { rate, qty, disc, subtotal, discountAmt, promo, promoDiscountAmt, finalTotal };
-    }
-
-    function renderOffersAndPromosUI() {
+    function renderPublicOffersGrid() {
       const grid = document.getElementById("user-offers-grid");
-      const promoSelect = document.getElementById("client-promocode-select");
+      if (!grid) return;
+      const visibleOffers = activeOffers.filter((o) => o.active !== false);
+      const visiblePromos = activePromos.filter((p) => p.active !== false);
 
-      if (grid) {
-        const visibleOffers = activeOffers.filter(o => o.active !== false);
-        const visiblePromos = activePromos.filter(p => p.active !== false);
+      if (visibleOffers.length === 0 && visiblePromos.length === 0) {
+        grid.innerHTML = `
+          <div class="offer-box">
+            <div>
+              <span class="badge badge-active">🎁 Standard Perk</span>
+              <div style="font-weight:700; margin-top:6px;">2-Hour Free Trial &amp; +2 Referral Days</div>
+              <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">New signed-up clients get a 2-hour trial and +2 bonus days per referred friend (min. 5 users/plan).</p>
+            </div>
+          </div>`;
+        return;
+      }
 
-        if (visibleOffers.length === 0 && visiblePromos.length === 0) {
-          grid.innerHTML = `
-            <div class="offer-box">
-              <div>
-                <span class="badge badge-active">🎁 Standard Perk</span>
-                <div style="font-weight:700; margin-top:6px;">2-Hour Free Trial & +2 Referral Days</div>
-                <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">New signed-up clients get a 2-hour trial and +2 bonus days per referred friend.</p>
-              </div>
-            </div>`;
+      let html = visibleOffers.map((o) => `
+        <div class="offer-box">
+          <div>
+            <span class="badge badge-active">${escapeHtml(o.tag || "Special Offer")}</span>
+            <div style="font-weight:700; margin-top:6px;">${escapeHtml(o.title)}</div>
+            <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(o.description)}</p>
+          </div>
+          ${o.code ? `<div style="font-size:0.78rem; color:#fcd34d;">Code: <span class="promo-chip-code">${escapeHtml(o.code)}</span></div>` : ""}
+        </div>`).join("");
+
+      html += visiblePromos.map((p) => {
+        const labelVal = p.type === "flat" ? `${p.value} Off` : `${p.value}% Off`;
+        return `
+          <div class="offer-box" style="border-color:rgba(16,185,129,0.45);">
+            <div>
+              <span class="badge badge-warn">🎟️ Promocode • ${escapeHtml(labelVal)}</span>
+              <div style="font-weight:700; margin-top:6px;">Use Code: <span class="promo-chip-code">${escapeHtml(p.code)}</span></div>
+              <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(p.note || "Applies directly to your billable total.")}</p>
+            </div>
+            <button type="button" class="btn-success btn-sm" onclick="quickUsePromoCode('${escapeHtml(p.code)}')">Select ${escapeHtml(p.code)}</button>
+          </div>`;
+      }).join("");
+
+      grid.innerHTML = html;
+    }
+
+    initAuthModule({
+      getKycRequired: () => kycRequired,
+      getCurrentBroadcast: () => currentBroadcast,
+      onResetSessionState: () => {
+        currentClientData = null;
+        billingApi.resetClientState();
+        adminApi.resetAdminCache();
+      },
+      onUserChange: (user) => {
+        currentUser = user;
+        if (!user) return;
+        if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          adminApi.loadAdminPanel();
         } else {
-          let html = visibleOffers.map(o => `
-            <div class="offer-box">
-              <div>
-                <span class="badge badge-active">${escapeHtml(o.tag || "Special Offer")}</span>
-                <div style="font-weight:700; margin-top:6px;">${escapeHtml(o.title)}</div>
-                <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(o.description)}</p>
-              </div>
-              ${o.code ? `<div style="font-size:0.78rem; color:#fcd34d;">Code: <span class="promo-chip-code">${escapeHtml(o.code)}</span></div>` : ""}
-            </div>`).join("");
-
-          html += visiblePromos.map(p => {
-            const labelVal = p.type === "flat" ? `${p.value} Off` : `${p.value}% Off`;
-            return `
-              <div class="offer-box" style="border-color:rgba(16,185,129,0.45);">
-                <div>
-                  <span class="badge badge-warn">🎟️ Promocode • ${escapeHtml(labelVal)}</span>
-                  <div style="font-weight:700; margin-top:6px;">Use Code: <span class="promo-chip-code">${escapeHtml(p.code)}</span></div>
-                  <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(p.note || "Applies directly to your billable total.")}</p>
-                </div>
-                <button type="button" class="btn-success btn-sm" onclick="quickUsePromoCode('${escapeHtml(p.code)}')">Select ${escapeHtml(p.code)}</button>
-              </div>`;
-          }).join("");
-
-          grid.innerHTML = html;
+          billingApi.loadClientDashboard(user.uid);
         }
       }
-
-      if (promoSelect) {
-        const curCode = appliedPromoCode || (currentClientData && currentClientData.appliedPromoCode) || "";
-        const enabledPromos = activePromos.filter(p => p.active !== false);
-        promoSelect.innerHTML = `<option value="">-- No Promocode Selected --</option>` + enabledPromos.map(p => {
-          const desc = p.type === "flat" ? `Flat ${p.value} Off` : `${p.value}% Off`;
-          return `<option value="${escapeHtml(p.code)}" ${String(p.code).toUpperCase() === String(curCode).toUpperCase() ? "selected" : ""}>${escapeHtml(p.code)} (${escapeHtml(desc)})</option>`;
-        }).join("");
-      }
-
-      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        renderAdminOffersAndPromosLists();
-      }
-      if (currentClientData && currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        renderClientBillingAndReceipts(currentClientData, currentUser.uid);
-      }
-    }
-
-    window.quickUsePromoCode = async (code) => {
-      appliedPromoCode = String(code || "").trim().toUpperCase();
-      const inp = document.getElementById("client-promocode-input");
-      if (inp) inp.value = appliedPromoCode;
-      if (currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        await updateDoc(doc(db, "users", currentUser.uid), { appliedPromoCode }).catch(() => {});
-      }
-      renderOffersAndPromosUI();
-      notifyStatus(`Promocode ${appliedPromoCode} selected! Click Update on PC count to refresh client price.`);
-    };
-
-    window.applySelectedPromocode = async () => {
-      const sel = document.getElementById("client-promocode-select").value;
-      appliedPromoCode = String(sel || "").trim().toUpperCase();
-      document.getElementById("client-promocode-input").value = appliedPromoCode;
-      if (currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        await updateDoc(doc(db, "users", currentUser.uid), { appliedPromoCode }).catch(() => {});
-      }
-      renderOffersAndPromosUI();
-      notifyStatus(appliedPromoCode ? `Promocode ${appliedPromoCode} selected. Click Update to refresh price.` : "Promocode cleared.");
-    };
-
-    window.applyTypedPromocode = async () => {
-      const typed = document.getElementById("client-promocode-input").value.trim().toUpperCase();
-      if (!typed) {
-        notifyStatus("Enter a promocode first.");
-        return;
-      }
-      const match = findPromoByCode(typed);
-      if (!match) {
-        notifyStatus(`Promocode "${typed}" is invalid or inactive.`);
-        return;
-      }
-      appliedPromoCode = match.code.toUpperCase();
-      if (currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        await updateDoc(doc(db, "users", currentUser.uid), { appliedPromoCode }).catch(() => {});
-      }
-      renderOffersAndPromosUI();
-      notifyStatus(`Promocode ${appliedPromoCode} selected. Click Update to apply to client price!`);
-    };
-
-    window.clearAppliedPromocode = async () => {
-      appliedPromoCode = "";
-      document.getElementById("client-promocode-select").value = "";
-      document.getElementById("client-promocode-input").value = "";
-      if (currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        await updateDoc(doc(db, "users", currentUser.uid), { appliedPromoCode: "" }).catch(() => {});
-      }
-      renderOffersAndPromosUI();
-      notifyStatus("Promocode cleared.");
-    };
-
-    function renderAdminOffersAndPromosLists() {
-      const oList = document.getElementById("admin-offers-list");
-      const pList = document.getElementById("admin-promos-list");
-      if (oList) {
-        oList.innerHTML = activeOffers.length === 0
-          ? `<small style="color:var(--muted);">No offers saved yet.</small>`
-          : activeOffers.map((o, idx) => `
-            <div class="spec-row">
-              <div>
-                <strong>${escapeHtml(o.title)}</strong> <span class="badge ${o.active !== false ? 'badge-active' : 'badge-warn'}">${o.active !== false ? 'Active' : 'Hidden'}</span><br>
-                <small style="color:var(--muted);">${escapeHtml(o.description)}</small>
-              </div>
-              <div style="display:flex; gap:4px;">
-                <button type="button" class="btn-outline btn-sm" onclick="editOfferItem(${idx})">Edit</button>
-                <button type="button" class="btn-danger btn-sm" onclick="deleteOfferItem(${idx})">Del</button>
-              </div>
-            </div>`).join("");
-      }
-      if (pList) {
-        pList.innerHTML = activePromos.length === 0
-          ? `<small style="color:var(--muted);">No promocodes saved yet.</small>`
-          : activePromos.map((p, idx) => {
-            const vTxt = p.type === "flat" ? `Flat ${p.value}` : `${p.value}%`;
-            return `
-              <div class="spec-row">
-                <div>
-                  <strong class="promo-chip-code">${escapeHtml(p.code)}</strong> <strong>(${escapeHtml(vTxt)})</strong>
-                  <span class="badge ${p.active !== false ? 'badge-active' : 'badge-warn'}">${p.active !== false ? 'Active' : 'Off'}</span><br>
-                  <small style="color:var(--muted);">${escapeHtml(p.note || "")}</small>
-                </div>
-                <div style="display:flex; gap:4px;">
-                  <button type="button" class="btn-outline btn-sm" onclick="editPromoItem(${idx})">Edit</button>
-                  <button type="button" class="btn-danger btn-sm" onclick="deletePromoItem(${idx})">Del</button>
-                </div>
-              </div>`;
-          }).join("");
-      }
-    }
-
-    window.saveOfferItem = async () => {
-      const idx = Number(document.getElementById("edit-offer-idx").value);
-      const title = document.getElementById("offer-title-inp").value.trim();
-      const description = document.getElementById("offer-desc-inp").value.trim();
-      if (!title || !description) {
-        notifyStatus("Please enter both Offer Title and Description.");
-        return;
-      }
-      const item = {
-        tag: document.getElementById("offer-tag-inp").value.trim() || "Special Offer",
-        title,
-        description,
-        code: document.getElementById("offer-code-inp").value.trim().toUpperCase(),
-        active: document.getElementById("offer-active-inp").value === "true"
-      };
-      const updated = [...activeOffers];
-      if (idx >= 0 && updated[idx]) updated[idx] = item;
-      else updated.push(item);
-
-      await setDoc(doc(db, "settings", "global"), { offersList: updated }, { merge: true });
-      resetOfferForm();
-      notifyStatus("Offer saved and synced to users!");
-    };
-
-    window.editOfferItem = (idx) => {
-      const o = activeOffers[idx];
-      if (!o) return;
-      document.getElementById("edit-offer-idx").value = idx;
-      document.getElementById("offer-tag-inp").value = o.tag || "";
-      document.getElementById("offer-title-inp").value = o.title || "";
-      document.getElementById("offer-code-inp").value = o.code || "";
-      document.getElementById("offer-active-inp").value = String(o.active !== false);
-      document.getElementById("offer-desc-inp").value = o.description || "";
-    };
-
-    window.deleteOfferItem = async (idx) => {
-      const updated = activeOffers.filter((_, i) => i !== idx);
-      await setDoc(doc(db, "settings", "global"), { offersList: updated }, { merge: true });
-      notifyStatus("Offer removed.");
-    };
-
-    window.resetOfferForm = () => {
-      document.getElementById("edit-offer-idx").value = "-1";
-      document.getElementById("offer-tag-inp").value = "";
-      document.getElementById("offer-title-inp").value = "";
-      document.getElementById("offer-code-inp").value = "";
-      document.getElementById("offer-desc-inp").value = "";
-      document.getElementById("offer-active-inp").value = "true";
-    };
-
-    window.savePromoItem = async () => {
-      const idx = Number(document.getElementById("edit-promo-idx").value);
-      const code = document.getElementById("promo-code-inp").value.trim().toUpperCase();
-      const value = Math.max(0, Number(document.getElementById("promo-val-inp").value || 0));
-      if (!code) {
-        notifyStatus("Please enter a Promocode.");
-        return;
-      }
-      const item = {
-        code,
-        type: document.getElementById("promo-type-inp").value,
-        value,
-        active: document.getElementById("promo-active-inp").value === "true",
-        note: document.getElementById("promo-note-inp").value.trim()
-      };
-      const updated = [...activePromos];
-      if (idx >= 0 && updated[idx]) updated[idx] = item;
-      else updated.push(item);
-
-      await setDoc(doc(db, "settings", "global"), { promocodesList: updated }, { merge: true });
-      resetPromoForm();
-      notifyStatus(`Promocode ${code} saved!`);
-    };
-
-    window.editPromoItem = (idx) => {
-      const p = activePromos[idx];
-      if (!p) return;
-      document.getElementById("edit-promo-idx").value = idx;
-      document.getElementById("promo-code-inp").value = p.code || "";
-      document.getElementById("promo-type-inp").value = p.type || "percent";
-      document.getElementById("promo-val-inp").value = p.value || 0;
-      document.getElementById("promo-active-inp").value = String(p.active !== false);
-      document.getElementById("promo-note-inp").value = p.note || "";
-    };
-
-    window.deletePromoItem = async (idx) => {
-      const updated = activePromos.filter((_, i) => i !== idx);
-      await setDoc(doc(db, "settings", "global"), { promocodesList: updated }, { merge: true });
-      notifyStatus("Promocode removed.");
-    };
-
-    window.resetPromoForm = () => {
-      document.getElementById("edit-promo-idx").value = "-1";
-      document.getElementById("promo-code-inp").value = "";
-      document.getElementById("promo-type-inp").value = "percent";
-      document.getElementById("promo-val-inp").value = "10";
-      document.getElementById("promo-active-inp").value = "true";
-      document.getElementById("promo-note-inp").value = "";
-    };
-
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("ref")) {
-      document.getElementById("signup-ref").value = urlParams.get("ref");
-    }
-
-    window.selectRentalTier = async (planName, suggestedQty, suggestedDays) => {
-      const qty = Math.max(MIN_USER_PC_QTY, suggestedQty);
-      if (currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          pcCount: qty,
-          pcQtyUpdated: true,
-          totalDays: suggestedDays,
-          selectedPlan: planName
-        });
-        notifyStatus(`Applied "${planName}" (${qty} PCs, ${suggestedDays} days)! Price updated.`);
-      } else {
-        showAuth("signup");
-        document.getElementById("signup-pccount").value = qty;
-        document.getElementById("auth-section").scrollIntoView({ behavior: "smooth" });
-        document.getElementById("auth-msg").textContent = `Selected: ${planName}. Complete your free sign-up below to continue!`;
-      }
-    };
+    });
 
     onSnapshot(doc(db, "settings", "global"), (snap) => {
       const data = snap.exists() ? snap.data() : {};
@@ -1980,17 +1634,21 @@
         document.getElementById("show-timer-all-label").textContent = showTimerToAll ? "ON (Visible to All)" : "OFF (Per-User Only)";
       }
 
-      renderOffersAndPromosUI();
-
+      renderPublicOffersGrid();
+      billingApi.syncPromoSelect();
+      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        adminApi.renderAdminOffersAndPromosLists();
+      }
       if (currentClientData && currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        renderClientTimerCard(currentClientData);
+        billingApi.renderClientTimerCard(currentClientData);
+        billingApi.renderClientBillingAndReceipts(currentClientData);
       }
 
       const sysPill = document.getElementById("header-sys-status");
       const maintBanner = document.getElementById("global-maint-banner");
       if (sysOnline) {
         sysPill.className = "sys-pill";
-        sysPill.innerHTML = `<span class="dot"></span> All Workstations Online`;
+        sysPill.innerHTML = `<span class="dot"></span> All Cloud PCs Online`;
         maintBanner.classList.add("hidden");
       } else {
         sysPill.className = "sys-pill maint";
@@ -2009,7 +1667,7 @@
       const sysToggle = document.getElementById("toggle-sys");
       if (sysToggle) {
         sysToggle.checked = sysOnline;
-        document.getElementById("sys-toggle-title").textContent = sysOnline ? "All PCs Online" : "Maintenance Active";
+        document.getElementById("sys-toggle-title").textContent = sysOnline ? "All Cloud PCs Online" : "Maintenance Active";
       }
 
       const kycBox = document.getElementById("kyc-signup-fields");
@@ -2047,1732 +1705,11 @@
       }
     });
 
-    function renderClientTimerCard(d) {
-      const timerCard = document.getElementById("client-hourly-timer-card");
-      if (shouldClientSeeTimer(d) && d.hourlyTimer && d.hourlyTimer.expiresAt) {
-        const t = d.hourlyTimer;
-        timerCard.classList.remove("hidden");
-        document.getElementById("client-timer-machine").textContent = t.machineName || "Assigned Workstation";
-        const expDateStr = new Date(t.expiresAt).toLocaleString();
-        document.getElementById("client-timer-meta").textContent = `Cycle: ${t.hours || defaultTimerHours} Hours • Updated Renewal Timing: ${expDateStr}`;
-        document.getElementById("client-digital-clock").textContent = formatCountdown(t.expiresAt - Date.now());
-        const tMsg = `Hi Admin, I am ${d.name} (${d.email}). Please renew my ${t.hours || defaultTimerHours}-hour timer for Machine: ${t.machineName || "Workstation"}.`;
-        document.getElementById("client-timer-wa-btn").href = `https://wa.me/${WA_IN}?text=${encodeURIComponent(tMsg)}`;
-        document.getElementById("client-timer-sms-btn").href = `sms:${SMS_US}?body=${encodeURIComponent(tMsg)}`;
-
-        const msgBox = document.getElementById("client-timer-custom-msg");
-        if (t.showMessage && t.customMessage && t.customMessage.trim()) {
-          msgBox.textContent = "💬 Message from Admin: " + t.customMessage.trim();
-          msgBox.classList.remove("hidden");
-        } else {
-          msgBox.classList.add("hidden");
-        }
-      } else {
-        timerCard.classList.add("hidden");
-      }
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const tiersBox = document.getElementById("rental-tiers-showcase");
-      if (!user) {
-        tiersBox.classList.remove("hidden");
-        document.getElementById("auth-section").classList.remove("hidden");
-        document.getElementById("client-dashboard").classList.add("hidden");
-        document.getElementById("admin-dashboard").classList.add("hidden");
-        document.getElementById("broadcast-banner").classList.add("hidden");
-        document.getElementById("btn-nav-signin").classList.remove("hidden");
-        document.getElementById("btn-nav-signup").classList.remove("hidden");
-        document.getElementById("btn-nav-changepw").classList.add("hidden");
-        document.getElementById("btn-nav-signout").classList.add("hidden");
-        document.getElementById("user-greeting").classList.add("hidden");
-        return;
-      }
-
-      try {
-        const pendingReset = JSON.parse(sessionStorage.getItem("pendingOtpPasswordReset") || "null");
-        if (pendingReset && pendingReset.email && pendingReset.email.toLowerCase() === user.email.toLowerCase() && pendingReset.newPassword) {
-          await updatePassword(user, pendingReset.newPassword);
-          await setDoc(doc(db, "users", user.uid), { accountPassword: pendingReset.newPassword }, { merge: true });
-          sessionStorage.removeItem("pendingOtpPasswordReset");
-          notifyStatus("✅ Your password has been updated successfully!");
-        }
-      } catch (e) {
-        console.warn("Password sync note:", e.message);
-      }
-
-      document.getElementById("auth-section").classList.add("hidden");
-      document.getElementById("btn-nav-signin").classList.add("hidden");
-      document.getElementById("btn-nav-signup").classList.add("hidden");
-      document.getElementById("btn-nav-changepw").classList.remove("hidden");
-      document.getElementById("btn-nav-signout").classList.remove("hidden");
-      document.getElementById("user-greeting").classList.remove("hidden");
-      document.getElementById("user-greeting").textContent = user.email;
-
-      if (currentBroadcast) {
-        document.getElementById("broadcast-text").textContent = currentBroadcast;
-        document.getElementById("broadcast-banner").classList.remove("hidden");
-      }
-
-      if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        tiersBox.classList.add("hidden");
-        document.getElementById("admin-dashboard").classList.remove("hidden");
-        loadAdminPanel();
-      } else {
-        tiersBox.classList.remove("hidden");
-        document.getElementById("client-dashboard").classList.remove("hidden");
-        loadClientDashboard(user.uid);
-      }
-    });
-
-    window.handleSignUp = async (e) => {
-      e.preventDefault();
-      const msgEl = document.getElementById("auth-msg");
-      msgEl.textContent = "Creating account...";
-      try {
-        const name = document.getElementById("signup-name").value.trim();
-        const email = document.getElementById("signup-email").value.trim().toLowerCase();
-        const password = document.getElementById("signup-password").value;
-        const phone = document.getElementById("signup-phone").value.trim();
-        const address = document.getElementById("signup-address").value.trim();
-        const rawPcCount = Number(document.getElementById("signup-pccount").value || 0);
-        const qtyUpdated = rawPcCount >= MIN_USER_PC_QTY;
-        const pcCount = qtyUpdated ? rawPcCount : 0;
-        const referredBy = document.getElementById("signup-ref").value.trim();
-        const aadhaar = kycRequired ? document.getElementById("signup-aadhaar").value.trim() : "";
-        const proofFile = kycRequired ? document.getElementById("signup-proof").files[0] : null;
-        const compressedProof = proofFile ? await compressImageOrFileToDataUrl(proofFile) : { dataUrl: "", fileName: "" };
-
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-
-        await setDoc(doc(db, "users", cred.user.uid), {
-          name, email, phone, address, referredBy, aadhaar,
-          proofBase64: compressedProof.dataUrl,
-          proofFileName: compressedProof.fileName,
-          accountPassword: password,
-          selectedPlan: pcCount >= 10 ? "Enterprise Bulk (10+ PCs)" : (pcCount >= MIN_USER_PC_QTY ? "Team Rental (5 PCs)" : "Not Selected"),
-          serviceStatus: "awaiting_payment",
-          trialStatus: "eligible",
-          sosReboot: false,
-          partPaymentEnabled: false,
-          partialPaidAmount: 0,
-          nextPartPaymentDate: "",
-          fullPaymentDate: "",
-          installmentSchedule: [],
-          paymentReceipts: [],
-          currency: "INR",
-          rentAmount: 0,
-          pcCount,
-          pcQtyUpdated: qtyUpdated,
-          discountPercent: 0,
-          appliedPromoCode: "",
-          totalDays: 30,
-          startDate: "",
-          expiryDate: "",
-          specs: { cpu: "Pending Assignment", ram: "--", gpu: "--", storage: "--", notes: "--" },
-          rdp: { ip: "--", port: "", user: "--", pass: "" },
-          history: []
-        });
-        msgEl.textContent = "";
-      } catch (err) {
-        msgEl.textContent = err.message;
-      }
-    };
-
-    window.handleSignIn = async (e) => {
-      e.preventDefault();
-      const msgEl = document.getElementById("auth-msg");
-      msgEl.textContent = "Signing in...";
-      try {
-        const email = document.getElementById("signin-email").value.trim().toLowerCase();
-        const password = document.getElementById("signin-password").value;
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        await setDoc(doc(db, "users", cred.user.uid), { accountPassword: password }, { merge: true }).catch(() => {});
-        msgEl.textContent = "";
-      } catch (err) {
-        msgEl.textContent = err.message;
-      }
-    };
-
-    window.handleSignOut = () => signOut(auth);
-
-    window.openForgotPasswordModal = () => {
-      document.getElementById("fp-email").value = document.getElementById("signin-email").value.trim();
-      document.getElementById("fp-otp-input").value = "";
-      document.getElementById("fp-new-password").value = "";
-      document.getElementById("fp-status-msg").textContent = "";
-      document.getElementById("otp-step-1").classList.remove("hidden");
-      document.getElementById("otp-step-2").classList.add("hidden");
-      document.getElementById("forgot-pw-modal").classList.remove("hidden");
-    };
-
-    window.closeForgotPasswordModal = () => document.getElementById("forgot-pw-modal").classList.add("hidden");
-
-    async function deliverOtpEmail(toEmail, otpCode) {
-      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
-        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            lib_version: "3.11.0",
-            user_id: EMAILJS_PUBLIC_KEY,
-            service_id: EMAILJS_SERVICE_ID,
-            template_id: EMAILJS_TEMPLATE_ID,
-            template_params: { to_email: toEmail, otp_code: otpCode, app_name: "Lattice Remote PC" }
-          })
-        });
-        if (!res.ok) throw new Error("Failed to dispatch OTP email via EmailJS.");
-        return { sentViaEmailService: true };
-      }
-      return { sentViaEmailService: false };
-    }
-
-    window.sendEmailOtp = async () => {
-      const email = document.getElementById("fp-email").value.trim().toLowerCase();
-      const statusEl = document.getElementById("fp-status-msg");
-      if (!email) {
-        statusEl.textContent = "Please enter your registered email ID.";
-        return;
-      }
-      statusEl.textContent = "Generating and sending OTP to your email...";
-      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
-      const expiresAt = Date.now() + 10 * 60 * 1000;
-
-      try {
-        await setDoc(doc(db, "otpResets", encodeURIComponent(email)), {
-          email, otpCode, expiresAt, createdAt: serverTimestamp()
-        });
-        const delivery = await deliverOtpEmail(email, otpCode);
-        document.getElementById("fp-email-display").textContent = email;
-        document.getElementById("otp-step-1").classList.add("hidden");
-        document.getElementById("otp-step-2").classList.remove("hidden");
-
-        if (delivery.sentViaEmailService) {
-          statusEl.textContent = `✅ 6-digit OTP sent to ${email} (valid for 10 minutes).`;
-        } else {
-          statusEl.innerHTML = `✅ OTP generated for <strong>${escapeHtml(email)}</strong> (valid 10m). <em>Demo/No-SMTP OTP:</em> <strong style="color:#22d3ee; font-family:monospace;">${otpCode}</strong>`;
-        }
-      } catch (err) {
-        statusEl.textContent = "Error sending OTP: " + err.message;
-      }
-    };
-
-    window.verifyOtpAndResetPassword = async () => {
-      const email = document.getElementById("fp-email").value.trim().toLowerCase();
-      const enteredOtp = document.getElementById("fp-otp-input").value.trim();
-      const newPassword = document.getElementById("fp-new-password").value;
-      const statusEl = document.getElementById("fp-status-msg");
-
-      if (!enteredOtp || enteredOtp.length !== 6) {
-        statusEl.textContent = "Please enter the 6-digit OTP.";
-        return;
-      }
-      if (!newPassword || newPassword.length < 6) {
-        statusEl.textContent = "New password must be at least 6 characters.";
-        return;
-      }
-
-      statusEl.textContent = "Verifying OTP...";
-      try {
-        const docId = encodeURIComponent(email);
-        const snap = await getDoc(doc(db, "otpResets", docId));
-        if (!snap.exists()) {
-          statusEl.textContent = "No OTP request found for this email. Request a new OTP.";
-          return;
-        }
-        const data = snap.data();
-        if (Date.now() > Number(data.expiresAt || 0)) {
-          statusEl.textContent = "OTP has expired. Click Resend OTP.";
-          return;
-        }
-        if (String(data.otpCode) !== enteredOtp) {
-          statusEl.textContent = "Invalid OTP code. Please try again.";
-          return;
-        }
-
-        await deleteDoc(doc(db, "otpResets", docId)).catch(() => {});
-        sessionStorage.setItem("pendingOtpPasswordReset", JSON.stringify({ email, newPassword }));
-
-        if (currentUser && currentUser.email.toLowerCase() === email) {
-          await updatePassword(currentUser, newPassword);
-          await setDoc(doc(db, "users", currentUser.uid), { accountPassword: newPassword }, { merge: true });
-          sessionStorage.removeItem("pendingOtpPasswordReset");
-          closeForgotPasswordModal();
-          notifyStatus("✅ Password reset successfully!");
-        } else {
-          const oldPass = prompt("OTP Verified! Enter your current password to update Firebase Auth now (or Cancel to apply on next sign-in):");
-          if (oldPass) {
-            const cred = await signInWithEmailAndPassword(auth, email, oldPass);
-            await updatePassword(cred.user, newPassword);
-            await setDoc(doc(db, "users", cred.user.uid), { accountPassword: newPassword }, { merge: true });
-            sessionStorage.removeItem("pendingOtpPasswordReset");
-            closeForgotPasswordModal();
-            notifyStatus("✅ OTP Verified & Password Reset Complete!");
-          } else {
-            statusEl.textContent = "✅ OTP verified! Sign in to apply your new password.";
-          }
-        }
-      } catch (err) {
-        statusEl.textContent = "Reset error: " + err.message;
-      }
-    };
-
-    window.openChangePasswordModal = () => {
-      document.getElementById("cp-current-pass").value = "";
-      document.getElementById("cp-new-pass").value = "";
-      document.getElementById("cp-confirm-pass").value = "";
-      document.getElementById("cp-status-msg").textContent = "";
-      document.getElementById("change-pw-modal").classList.remove("hidden");
-    };
-
-    window.closeChangePasswordModal = () => document.getElementById("change-pw-modal").classList.add("hidden");
-
-    window.submitChangePassword = async () => {
-      const curPass = document.getElementById("cp-current-pass").value;
-      const newPass = document.getElementById("cp-new-pass").value;
-      const confPass = document.getElementById("cp-confirm-pass").value;
-      const statusEl = document.getElementById("cp-status-msg");
-
-      if (!currentUser) return;
-      if (!newPass || newPass.length < 6) {
-        statusEl.textContent = "New password must be at least 6 characters.";
-        return;
-      }
-      if (newPass !== confPass) {
-        statusEl.textContent = "New password and confirmation do not match.";
-        return;
-      }
-
-      statusEl.textContent = "Updating password...";
-      try {
-        if (curPass) {
-          const cred = EmailAuthProvider.credential(currentUser.email, curPass);
-          await reauthenticateWithCredential(currentUser, cred);
-        }
-        await updatePassword(currentUser, newPass);
-        await setDoc(doc(db, "users", currentUser.uid), { accountPassword: newPass }, { merge: true });
-        closeChangePasswordModal();
-        notifyStatus("✅ Password changed successfully!");
-      } catch (err) {
-        if (err.code === "auth/requires-recent-login") {
-          statusEl.textContent = "Please enter your Current Password above to re-authenticate and update.";
-        } else {
-          statusEl.textContent = "Could not update password: " + err.message;
-        }
-      }
-    };
-
-    let renewalReminderShown = false;
-
-    function renderClientBillingAndReceipts(d, uid) {
-      const sym = d.currency === "USD" ? "$" : "₹";
-      if (d.appliedPromoCode && !appliedPromoCode) {
-        appliedPromoCode = String(d.appliedPromoCode).toUpperCase();
-      }
-      const existingService = hasExistingService(d);
-      const qtyUpdated = isUserQtyUpdated(d);
-      const { rate, qty, disc, subtotal, discountAmt, promo, promoDiscountAmt, finalTotal } = calcTotals(d, false);
-      const partialPaid = Number(d.partialPaidAmount || 0);
-      const balanceRem = Math.max(0, finalTotal - partialPaid);
-
-      document.getElementById("disp-unit-rate").textContent = `${sym}${rate}/PC`;
-      const pcQtyInp = document.getElementById("client-pc-qty");
-      if (pcQtyInp && document.activeElement !== pcQtyInp) {
-        pcQtyInp.value = qtyUpdated ? qty : 0;
-      }
-
-      const billLabelEl = document.getElementById("disp-bill-label");
-      const totalEl = document.getElementById("disp-total-payable");
-      const breakdownEl = document.getElementById("disp-calc-breakdown");
-
-      if (!qtyUpdated && !existingService) {
-        // Default 0 view: do not auto-calculate confusing numbers until user updates PC count (>= 5)
-        billLabelEl.textContent = "Billable Price (Default 0)";
-        totalEl.textContent = `${sym}0`;
-        breakdownEl.textContent = "Default 0 • Enter PC count (min 5) & click Update";
-        document.getElementById("disp-discount-note").textContent = "Click Update after choosing PC count & promo";
-      } else if (existingService && partialPaid > 0) {
-        billLabelEl.textContent = "Balance Price Due";
-        totalEl.textContent = `${sym}${balanceRem}`;
-        breakdownEl.textContent = `Total: ${sym}${finalTotal} − Paid: ${sym}${partialPaid} = Balance ${sym}${balanceRem}`;
-        document.getElementById("disp-discount-note").textContent = disc > 0 ? `🎉 ${disc}% Volume Discount Applied` : "Existing service balance";
-      } else {
-        billLabelEl.textContent = "Total Billable Value";
-        totalEl.textContent = `${sym}${finalTotal}`;
-        let breakdownParts = [`${qty} PC(s) × ${sym}${rate}`];
-        if (disc > 0) breakdownParts.push(`-${disc}% (${sym}${discountAmt})`);
-        if (promo && promoDiscountAmt > 0) breakdownParts.push(`Promo ${promo.code} (-${sym}${promoDiscountAmt})`);
-        breakdownEl.textContent = breakdownParts.join(" • ");
-        document.getElementById("disp-discount-note").textContent = disc > 0 ? `🎉 ${disc}% Volume Discount Applied` : "Updated per-PC rate";
-      }
-
-      const promoFeedback = document.getElementById("client-promo-feedback");
-      if (promo) {
-        promoFeedback.textContent = `✅ Promocode "${promo.code}" selected — Saves ${sym}${promoDiscountAmt}. Updated Billable Total: ${sym}${finalTotal}`;
-      } else if (appliedPromoCode) {
-        promoFeedback.textContent = `ℹ️ Code "${appliedPromoCode}" selected.`;
-      } else {
-        promoFeedback.textContent = "Select a promocode if available, then click Update on PC count to refresh the client price.";
-      }
-
-      // Installment / Balance Breakdown Card (Visible when user has existing service or partial payment/schedule)
-      const partEnabled = !!d.partPaymentEnabled;
-      const schedule = Array.isArray(d.installmentSchedule) ? d.installmentSchedule : [];
-      const instCard = document.getElementById("client-installment-card");
-      const reqPartBtn = document.getElementById("btn-request-part-payment");
-
-      if (existingService || partialPaid > 0 || d.nextPartPaymentDate || d.fullPaymentDate || schedule.length > 0 || (partEnabled && qtyUpdated)) {
-        instCard.classList.remove("hidden");
-        document.getElementById("inst-total-billable").textContent = `${sym}${finalTotal}`;
-        document.getElementById("inst-partial-paid").textContent = `${sym}${partialPaid}`;
-        document.getElementById("inst-balance-rem").textContent = `${sym}${balanceRem}`;
-        document.getElementById("inst-next-date").textContent = d.nextPartPaymentDate || "--";
-        document.getElementById("inst-full-date").textContent = d.fullPaymentDate || "--";
-
-        const schedEl = document.getElementById("inst-schedule-list");
-        if (schedule.length > 0) {
-          schedEl.innerHTML = `<strong>Installment Schedule:</strong> ` + schedule.map(row =>
-            `<span class="badge badge-warn" style="margin:2px;">${escapeHtml(row.date || "--")}: ${escapeHtml(row.label || "Part")} (${sym}${row.amount || 0})${row.status ? " • " + escapeHtml(row.status) : ""}</span>`
-          ).join(" ");
-        } else {
-          schedEl.innerHTML = "";
-        }
-
-        if (partEnabled) reqPartBtn.classList.remove("hidden");
-        else reqPartBtn.classList.add("hidden");
-      } else {
-        instCard.classList.add("hidden");
-      }
-
-      const activePayAmt = (existingService && partialPaid > 0) ? balanceRem : finalTotal;
-      const todayStr = new Date().toISOString().split("T")[0];
-      document.getElementById("receipt-summary-date").textContent = `Date: ${todayStr}`;
-      document.getElementById("receipt-summary-lines").innerHTML = `
-        <div>• Client: <strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.email)})</div>
-        <div>• Plan: <strong>${escapeHtml(d.selectedPlan || "Not Selected")}</strong> • Quantity: <strong>${qty} PC(s)</strong></div>
-        <div>• Subtotal: ${sym}${subtotal}${disc > 0 ? ` • Discount: -${sym}${discountAmt}` : ""}${promoDiscountAmt > 0 ? ` • Promo (${escapeHtml(promo.code)}): -${sym}${promoDiscountAmt}` : ""}</div>
-        <div>• <strong>${existingService && partialPaid > 0 ? "Balance Due" : "Total Billable"}: ${sym}${activePayAmt}</strong>${partialPaid > 0 ? ` (Paid: ${sym}${partialPaid} of ${sym}${finalTotal})` : ""}</div>
-      `;
-
-      const rcpts = Array.isArray(d.paymentReceipts) ? d.paymentReceipts : [];
-      const rcptListEl = document.getElementById("client-uploaded-receipts-list");
-      if (rcpts.length === 0) {
-        rcptListEl.innerHTML = `<div style="color:var(--muted);">No payment receipts uploaded yet.</div>`;
-      } else {
-        rcptListEl.innerHTML = rcpts.map((r, i) => `
-          <div class="spec-row">
-            <div>
-              <strong>Receipt #${i + 1}</strong> (${escapeHtml(r.date || "--")}) • <span class="badge badge-active">Locked Proof</span><br>
-              <small style="color:var(--muted);">${escapeHtml(r.note || r.fileName || "Payment Receipt")} ${r.amount ? "• " + sym + r.amount : ""}</small>
-            </div>
-            ${r.fileData ? `<a href="${r.fileData}" download="${escapeHtml(r.fileName || `Receipt_${i + 1}`)}" class="btn btn-outline btn-sm">⬇️ View/Download</a>` : ""}
-          </div>`).join("");
-      }
-
-      document.getElementById("qr-amount-label").textContent = `₹${activePayAmt}`;
-      document.getElementById("qr-qty-label").textContent = `${qty} PC(s)`;
-      document.getElementById("usd-total-label").textContent = `$${activePayAmt} for ${qty} PC(s)`;
-
-      if (d.currency === "USD") {
-        document.getElementById("inr-upi-section").classList.add("hidden");
-        document.getElementById("usd-pay-section").classList.remove("hidden");
-      } else {
-        document.getElementById("inr-upi-section").classList.remove("hidden");
-        document.getElementById("usd-pay-section").classList.add("hidden");
-        const upiUri = `upi://pay?pa=${UPI_ID}&pn=admin%20PC%20Rental&am=${activePayAmt || ""}&cu=INR`;
-        document.getElementById("upi-qr").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
-      }
-
-      const payText = `Hi admin, I am ${d.name} (${d.email}). Payment intimation for ${qty} PC(s), Amount: ${sym}${activePayAmt}${promo ? ` (Promo: ${promo.code})` : ""}. Please review my uploaded receipt & activate.`;
-      document.getElementById("btn-wa-renew").href = `https://wa.me/${WA_IN}?text=${encodeURIComponent(payText)}`;
-      document.getElementById("btn-sms-renew-us").href = `sms:${SMS_US}?body=${encodeURIComponent(payText)}`;
-      document.getElementById("btn-email-renew").href = `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent("Remote PC Payment Intimation - " + d.name)}&body=${encodeURIComponent(payText)}`;
-    }
-
-    function loadClientDashboard(uid) {
-      onSnapshot(doc(db, "users", uid), (snap) => {
-        if (!snap.exists()) return;
-        const d = snap.data();
-        currentClientData = d;
-        const sym = d.currency === "USD" ? "$" : "₹";
-        const { qty, finalTotal } = calcTotals(d, false);
-        const sStatus = d.serviceStatus || (d.expiryDate ? "active" : "awaiting_payment");
-
-        renderClientTimerCard(d);
-        renderClientBillingAndReceipts(d, uid);
-
-        document.getElementById("disp-selected-tier").textContent = d.selectedPlan || (qty >= 10 ? "Enterprise Bulk" : (qty >= MIN_USER_PC_QTY ? "Team Rental" : "Default 0"));
-
-        const vBadge = document.getElementById("verify-badge");
-        const vAlert = document.getElementById("client-verify-alert");
-        const reqBtn = document.getElementById("btn-request-service");
-        const nudgeText = `Hi admin, I am ${d.name} (${d.email}). I have requested Remote PC service activation for ${qty} PC(s) [${d.selectedPlan || "Team Rental"}]. Please review and activate.`;
-        document.getElementById("btn-wa-verify-nudge").href = `https://wa.me/${WA_IN}?text=${encodeURIComponent(nudgeText)}`;
-        document.getElementById("btn-sms-verify-nudge").href = `sms:${SMS_US}?body=${encodeURIComponent(nudgeText)}`;
-
-        if (sStatus === "active") {
-          vBadge.className = "badge badge-active"; vBadge.textContent = "✅ Service Active";
-          vAlert.classList.add("hidden");
-        } else if (sStatus === "requested") {
-          vBadge.className = "badge badge-warn"; vBadge.textContent = "🚀 Activation Requested";
-          vAlert.classList.remove("hidden");
-          document.getElementById("verify-alert-title").textContent = "🚀 Service Activation Requested — Awaiting Payment Confirmation";
-          document.getElementById("verify-alert-desc").textContent = "Once your payment is received and approved by admin, your expiry countdown will start automatically from the approval date.";
-          reqBtn.textContent = "✅ Request Sent";
-          reqBtn.disabled = true;
-        } else if (sStatus === "rejected") {
-          vBadge.className = "badge badge-expired"; vBadge.textContent = "❌ Action Needed";
-          vAlert.classList.remove("hidden");
-          document.getElementById("verify-alert-title").textContent = "❌ Account Verification / Payment Issue";
-          document.getElementById("verify-alert-desc").textContent = "Please contact admin via WhatsApp, SMS & Calls (+919790342116), SMS & Calls (+19547512404), or business@latticesteel.com.";
-        } else {
-          vBadge.className = "badge badge-warn"; vBadge.textContent = "⏳ Not Activated";
-          vAlert.classList.remove("hidden");
-          reqBtn.textContent = "🚀 Request Service Activation";
-          reqBtn.disabled = false;
-        }
-
-        const trialBtn = document.getElementById("btn-book-trial");
-        const trialSub = document.getElementById("client-trial-sub");
-        if (d.trialStatus === "requested") {
-          trialBtn.textContent = "⏳ 2-Hr Trial Requested";
-          trialSub.textContent = "Your 2-Hour Free Trial request has been sent to admin. Follow up via WhatsApp/SMS (+919790342116) or SMS (+19547512404).";
-        } else if (d.trialStatus === "completed") {
-          trialBtn.textContent = "✅ 2-Hr Trial Completed";
-          trialBtn.disabled = true;
-          trialSub.textContent = "You have completed your 2-Hour Free Trial. Request service activation or pay below to start your plan!";
-        } else {
-          trialBtn.textContent = "🎁 Book Trial (WhatsApp)";
-          trialBtn.disabled = false;
-        }
-
-        const sosBtn = document.getElementById("btn-sos-reboot");
-        sosBtn.textContent = d.sosReboot ? "🚨 Reboot Alert Sent (Active)" : "🚨 PC Frozen / Need Reboot";
-
-        const bar = document.getElementById("days-progress");
-        const badge = document.getElementById("status-badge");
-        const balText = document.getElementById("disp-balance-days");
-
-        if (sStatus !== "active" || !d.expiryDate) {
-          badge.className = "badge badge-warn";
-          badge.textContent = isUserQtyUpdated(d) ? `${qty} PC(s) Selected` : "Default: 0 PCs";
-          balText.textContent = "--";
-          balText.style.color = "var(--muted)";
-          document.getElementById("disp-period-sub").textContent = `${d.totalDays || 30} days from approval date`;
-          document.getElementById("disp-start").textContent = "Not Started";
-          document.getElementById("disp-expiry").textContent = "Starts After Payment";
-          bar.style.width = "0%";
-        } else {
-          const today = new Date(); today.setHours(0, 0, 0, 0);
-          const exp = new Date(d.expiryDate); exp.setHours(0, 0, 0, 0);
-          const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
-          const balanceDays = Math.max(0, diffDays);
-          const totalDays = d.totalDays || 30;
-          const pct = Math.min(100, Math.max(0, (balanceDays / totalDays) * 100));
-
-          balText.textContent = `${balanceDays} Days`;
-          document.getElementById("disp-period-sub").textContent = `Out of ${totalDays} Days`;
-          document.getElementById("disp-start").textContent = d.startDate || "--";
-          document.getElementById("disp-expiry").textContent = d.expiryDate;
-          bar.style.width = `${pct}%`;
-
-          if (diffDays <= 0) {
-            badge.className = "badge badge-expired"; badge.textContent = "Expired — Renew Now";
-            bar.style.background = "var(--danger)"; balText.style.color = "var(--danger)";
-            if (!renewalReminderShown) {
-              renewalReminderShown = true;
-              showModal("🚨 Service Expired", `Hi ${d.name}, your remote PC rental (${qty} PC(s)) expired on ${d.expiryDate}. Please pay ${sym}${finalTotal} and intimate admin via WhatsApp, SMS & Calls (+919790342116), SMS & Calls (+19547512404), or ${BIZ_EMAIL}.`);
-            }
-          } else if (diffDays <= 5) {
-            badge.className = "badge badge-warn"; badge.textContent = `Expiring in ${diffDays} Days`;
-            bar.style.background = "var(--warning)"; balText.style.color = "var(--warning)";
-            if (!renewalReminderShown) {
-              renewalReminderShown = true;
-              showModal("⏳ Renewal Reminder", `Hi ${d.name}, only ${diffDays} day(s) left on your plan for ${qty} PC(s) (Expires: ${d.expiryDate}). Total renewal: ${sym}${finalTotal}.`);
-            }
-          } else {
-            badge.className = "badge badge-active"; badge.textContent = "Active";
-            bar.style.background = "var(--success)"; balText.style.color = "var(--success)";
-          }
-        }
-
-        const s = d.specs || {};
-        document.getElementById("spec-cpu").textContent = s.cpu || "Pending Assignment";
-        document.getElementById("spec-ram").textContent = s.ram || "--";
-        document.getElementById("spec-gpu").textContent = s.gpu || "--";
-        document.getElementById("spec-storage").textContent = s.storage || "--";
-        document.getElementById("spec-notes").textContent = s.notes || "--";
-
-        const rdp = d.rdp || {};
-        document.getElementById("rdp-ip").textContent = rdp.ip || "--";
-        const portEl = document.getElementById("rdp-port");
-        portEl.dataset.port = rdp.port || "";
-        if (portEl.textContent !== "XXXX") {
-          portEl.textContent = rdp.port || "XXXX";
-        }
-        document.getElementById("rdp-user").textContent = rdp.user || "--";
-        const passEl = document.getElementById("rdp-pass");
-        passEl.dataset.secret = rdp.pass || "";
-        passEl.textContent = rdp.pass ? "••••••••" : "--";
-
-        const histBody = document.getElementById("client-history-tbody");
-        const hist = d.history || [];
-        document.getElementById("hist-count").textContent = hist.length;
-        if (hist.length === 0) {
-          histBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No past payments or trials recorded yet.</td></tr>`;
-        } else {
-          histBody.innerHTML = hist.slice().reverse().map(h => `
-            <tr>
-              <td>${escapeHtml(h.date)}</td>
-              <td><strong>${escapeHtml(h.label || `${h.days}d Plan`)}</strong></td>
-              <td>${h.pcCount || 0} PC</td>
-              <td><strong>${sym}${h.amount || 0}</strong></td>
-              <td>${escapeHtml(h.newExpiry || "--")}</td>
-            </tr>`).join("");
-        }
-      });
-
-      const q = query(collection(db, "messages"), where("uid", "==", uid));
-      onSnapshot(q, (snap) => {
-        const list = document.getElementById("client-msg-list");
-        list.innerHTML = "";
-        snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          list.innerHTML += `
-            <div class="msg-item">
-              <div><strong>${m.text === "[Admin Direct Notice]" ? "Admin Notice" : "You"}:</strong> ${escapeHtml(m.text === "[Admin Direct Notice]" ? m.reply : m.text)}</div>
-              ${m.text !== "[Admin Direct Notice]" && m.reply ? `<div class="msg-reply"><strong>admin's Reply:</strong> ${escapeHtml(m.reply)}</div>` : (m.text !== "[Admin Direct Notice]" ? `<div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">Awaiting reply...</div>` : "")}
-            </div>`;
-        });
-      });
-    }
-
-    window.uploadUserPaymentReceipt = async () => {
-      if (!currentUser || !currentClientData) return;
-      const fileInp = document.getElementById("user-receipt-file");
-      const noteInp = document.getElementById("user-receipt-note");
-      const file = fileInp.files[0];
-      const note = noteInp.value.trim();
-
-      if (!file && !note) {
-        notifyStatus("Please attach a payment receipt file or enter a payment reference.");
-        return;
-      }
-
-      try {
-        const compressed = await compressImageOrFileToDataUrl(file);
-        const { finalTotal } = calcTotals(currentClientData, false);
-        const entry = {
-          id: "rcpt_" + Date.now(),
-          date: new Date().toISOString().split("T")[0],
-          uploadedBy: "Client (" + (currentClientData.name || currentUser.email) + ")",
-          amount: finalTotal,
-          note: note || (compressed.fileName || "Payment Proof"),
-          fileName: compressed.fileName,
-          fileData: compressed.dataUrl
-        };
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          paymentReceipts: arrayUnion(entry)
-        });
-        fileInp.value = "";
-        noteInp.value = "";
-        notifyStatus(compressed.wasCompressed
-          ? "✅ Image compressed & receipt submitted! Locked for proof and visible to admin."
-          : "✅ Receipt submitted! Locked for proof and visible to admin.");
-      } catch (err) {
-        notifyStatus("Upload error: " + err.message);
-      }
-    };
-
-    window.openPartPaymentRequestModal = () => {
-      if (!currentClientData || !currentClientData.partPaymentEnabled) {
-        notifyStatus("Part payment request is currently disabled by admin for your account.");
-        return;
-      }
-      document.getElementById("req-part-amt").value = "";
-      document.getElementById("req-part-date").value = currentClientData.nextPartPaymentDate || "";
-      document.getElementById("req-part-note").value = "";
-      document.getElementById("client-partpay-modal").classList.remove("hidden");
-    };
-
-    window.closePartPaymentRequestModal = () => document.getElementById("client-partpay-modal").classList.add("hidden");
-
-    window.submitPartPaymentRequest = async () => {
-      if (!currentUser || !currentClientData) return;
-      const amt = Number(document.getElementById("req-part-amt").value || 0);
-      const nextDate = document.getElementById("req-part-date").value;
-      const note = document.getElementById("req-part-note").value.trim();
-      if (amt <= 0) {
-        notifyStatus("Enter a valid part payment amount.");
-        return;
-      }
-      const reqObj = {
-        amount: amt,
-        nextDate,
-        note,
-        requestedAt: new Date().toISOString().split("T")[0],
-        status: "Pending Admin Approval"
-      };
-      await updateDoc(doc(db, "users", currentUser.uid), { partPaymentRequest: reqObj });
-      await addDoc(collection(db, "messages"), {
-        uid: currentUser.uid,
-        userName: currentClientData.name,
-        text: `[Part Payment Request] Amount: ${amt}, Next Date: ${nextDate || "N/A"}${note ? " — " + note : ""}`,
-        reply: "",
-        createdAt: serverTimestamp()
-      });
-      closePartPaymentRequestModal();
-      notifyStatus("✅ Part payment request sent to admin!");
-    };
-
-    window.requestServiceActivation = async () => {
-      if (!currentUser || !currentClientData) return;
-      await updateDoc(doc(db, "users", currentUser.uid), { serviceStatus: "requested" });
-      const qty = Math.max(MIN_USER_PC_QTY, Number(currentClientData.pcCount || MIN_USER_PC_QTY));
-      const msg = `🚀 SERVICE ACTIVATION REQUEST:\nName: ${currentClientData.name}\nEmail: ${currentClientData.email}\nPlan: ${currentClientData.selectedPlan || "Team Rental"}\nPC Count: ${qty}\nPlease confirm payment and activate my plan.`;
-      window.open(`https://wa.me/${WA_IN}?text=${encodeURIComponent(msg)}`, "_blank");
-    };
-
-    // User Update button: validates minimum 5 PCs when updating & refreshes price with any selected promocode
-    window.updateClientPcQty = async () => {
-      if (!currentUser || !currentClientData) return;
-      const entered = Number(document.getElementById("client-pc-qty").value || 0);
-      if (entered < MIN_USER_PC_QTY) {
-        notifyStatus(`Minimum ${MIN_USER_PC_QTY} PCs required to update & calculate a rental price (default is 0).`);
-        return;
-      }
-      const newQty = Math.min(200, entered);
-      const codeToSave = appliedPromoCode || String(currentClientData.appliedPromoCode || "").toUpperCase();
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        pcCount: newQty,
-        pcQtyUpdated: true,
-        appliedPromoCode: codeToSave
-      });
-      notifyStatus(`Updated to ${newQty} PC(s)${codeToSave ? " with promo " + codeToSave : ""}. Price updated!`);
-    };
-
-    window.bookSignedUpFreeTrial = async (channel) => {
-      if (!currentUser || !currentClientData) return;
-      const todayStr = new Date().toISOString().split("T")[0];
-      const qty = Math.max(MIN_USER_PC_QTY, Number(currentClientData.pcCount || MIN_USER_PC_QTY));
-      if (currentClientData.trialStatus !== "requested") {
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          trialStatus: "requested",
-          history: arrayUnion({
-            date: todayStr,
-            label: "🎁 2-Hour Free Trial Requested",
-            pcCount: qty,
-            amount: 0,
-            days: 0,
-            newExpiry: currentClientData.expiryDate || "Trial Only"
-          })
-        });
-      }
-      const msg = `🎁 2-HOUR FREE TRIAL REQUEST:\nName: ${currentClientData.name}\nEmail: ${currentClientData.email}\nPC Count: ${qty}\nPlease share my 2-hour trial Headscale & RDP credentials.`;
-      if (channel === "sms") {
-        window.location.href = `sms:${SMS_US}?body=${encodeURIComponent(msg)}`;
-      } else {
-        window.open(`https://wa.me/${WA_IN}?text=${encodeURIComponent(msg)}`, "_blank");
-      }
-    };
-
-    window.triggerRebootSOS = async () => {
-      if (!currentUser || !currentClientData) return;
-      await updateDoc(doc(db, "users", currentUser.uid), { sosReboot: true });
-      const sosMsg = `🚨 URGENT REBOOT REQUEST: Hi admin, I am ${currentClientData.name} (${currentClientData.email}). My remote PC (Headscale IP: ${currentClientData.rdp?.ip || "N/A"}) is frozen/unresponsive. Please reboot it.`;
-      window.open(`https://wa.me/${WA_IN}?text=${encodeURIComponent(sosMsg)}`, "_blank");
-    };
-
-    window.submitRequirement = async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("req-input");
-      const text = input.value.trim();
-      if (!text || !currentUser) return;
-      const userName = currentClientData ? currentClientData.name : currentUser.email;
-
-      await addDoc(collection(db, "messages"), {
-        uid: currentUser.uid, userName, text, reply: "", createdAt: serverTimestamp()
-      });
-
-      const pingMsg = `Hi admin, I posted a requirement on Lattice Remote PC:\nName: ${userName}\nRequest: ${text}`;
-      document.getElementById("post-msg-wa-link").href = `https://wa.me/${WA_IN}?text=${encodeURIComponent(pingMsg)}`;
-      document.getElementById("post-msg-sms-link").href = `sms:${SMS_US}?body=${encodeURIComponent(pingMsg)}`;
-      document.getElementById("post-msg-wa-prompt").classList.remove("hidden");
-      input.value = "";
-      notifyStatus("Requirement posted!");
-    };
-
-    window.toggleShowTimerToAll = async (checked) => {
-      await setDoc(doc(db, "settings", "global"), { showTimerToAll: checked }, { merge: true });
-    };
-
-    window.saveDefaultTimerHours = async () => {
-      const val = Math.max(1, Number(document.getElementById("admin-default-hours-inp").value || 102));
-      await setDoc(doc(db, "settings", "global"), { defaultTimerHours: val }, { merge: true });
-      notifyStatus(`Default timer constant saved as ${val} hours!`);
-    };
-
-    window.loadUserTimerFieldsToForm = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      const t = u.hourlyTimer || {};
-      document.getElementById("timer-machine-name").value = t.machineName || u.rdp?.ip || u.name;
-      document.getElementById("timer-custom-hours-inp").value = t.hours || defaultTimerHours;
-      document.getElementById("timer-user-visibility").value = t.visibility || "show";
-      document.getElementById("timer-custom-msg").value = t.customMessage || "";
-    };
-
-    window.pickUserForTimer = (uid) => {
-      document.getElementById("timer-target-uid").value = uid;
-      loadUserTimerFieldsToForm(uid);
-      document.getElementById("timer-custom-hours-inp").focus();
-      notifyStatus(`Selected ${cachedClients[uid]?.name || uid} for timer update.`);
-    };
-
-    window.updateSelectedUserTimer = async () => {
-      const uid = document.getElementById("timer-target-uid").value;
-      if (!uid || !cachedClients[uid]) {
-        notifyStatus("Please select a user first.");
-        return;
-      }
-      const u = cachedClients[uid];
-      const existing = u.hourlyTimer || {};
-      const hoursVal = Math.max(1, Number(document.getElementById("timer-custom-hours-inp").value || existing.hours || defaultTimerHours));
-      const machineName = document.getElementById("timer-machine-name").value.trim() || existing.machineName || u.rdp?.ip || u.name;
-      const visibility = document.getElementById("timer-user-visibility").value || "show";
-      const customMsg = document.getElementById("timer-custom-msg").value.trim();
-
-      const now = Date.now();
-      const expiresAt = now + hoursVal * 3600 * 1000;
-
-      await updateDoc(doc(db, "users", uid), {
-        hourlyTimer: {
-          ...existing,
-          active: true,
-          machineName,
-          hours: hoursVal,
-          visibility,
-          customMessage: customMsg || existing.customMessage || "",
-          showMessage: Boolean(customMsg || existing.customMessage),
-          startedAt: now,
-          expiresAt,
-          notifiedMilestones: {}
-        }
-      });
-      notifyStatus(`Updated timer for ${u.name} to ${hoursVal}h!`);
-    };
-
-    window.resetSelectedUserTimer = async (overrideUid) => {
-      const uid = overrideUid || document.getElementById("timer-target-uid").value;
-      if (!uid || !cachedClients[uid]) {
-        notifyStatus("Please select a user first.");
-        return;
-      }
-      const u = cachedClients[uid];
-      const existing = u.hourlyTimer || {};
-      const hrs = defaultTimerHours;
-      const now = Date.now();
-      const expiresAt = now + hrs * 3600 * 1000;
-
-      await updateDoc(doc(db, "users", uid), {
-        hourlyTimer: {
-          ...existing,
-          active: true,
-          machineName: existing.machineName || u.rdp?.ip || u.name,
-          hours: hrs,
-          visibility: existing.visibility || "show",
-          startedAt: now,
-          expiresAt,
-          notifiedMilestones: {}
-        }
-      });
-      notifyStatus(`Reset ${u.name}'s timer to ${hrs} hours!`);
-    };
-
-    window.sendDirectMessageToSelectedUser = async () => {
-      const uid = document.getElementById("timer-target-uid").value;
-      if (!uid || !cachedClients[uid]) {
-        notifyStatus("Please select a user first.");
-        return;
-      }
-      const msgText = document.getElementById("timer-custom-msg").value.trim();
-      if (!msgText) {
-        notifyStatus("Enter a message to send to this user.");
-        return;
-      }
-      await sendDirectMessageToUser(uid, msgText);
-    };
-
-    window.sendRowMessageToUser = async (uid) => {
-      const inp = document.getElementById(`row-user-msg-${uid}`);
-      if (!inp) return;
-      const msgText = inp.value.trim();
-      if (!msgText) {
-        notifyStatus("Type a message first before clicking Send Msg.");
-        return;
-      }
-      await sendDirectMessageToUser(uid, msgText);
-    };
-
-    async function sendDirectMessageToUser(uid, msgText) {
-      const u = cachedClients[uid];
-      if (!u) return;
-      const existing = u.hourlyTimer || {};
-      await updateDoc(doc(db, "users", uid), {
-        "hourlyTimer.customMessage": msgText,
-        "hourlyTimer.showMessage": true,
-        "hourlyTimer.messageUpdatedAt": Date.now(),
-        "hourlyTimer.visibility": existing.visibility === "hide" ? "show" : (existing.visibility || "show")
-      });
-      await addDoc(collection(db, "messages"), {
-        uid,
-        userName: u.name,
-        text: "[Admin Direct Notice]",
-        reply: msgText,
-        createdAt: serverTimestamp()
-      });
-      notifyStatus(`Message sent to ${u.name}!`);
-    }
-
-    window.stopUserTimer = async (overrideUid) => {
-      const uid = overrideUid || document.getElementById("timer-target-uid").value;
-      if (!uid || !cachedClients[uid]) return;
-      await updateDoc(doc(db, "users", uid), { "hourlyTimer.active": false });
-      notifyStatus(`Stopped timer for ${cachedClients[uid].name}.`);
-    };
-
-    window.toggleAdminUserPassword = (uid) => {
-      revealedPasswords[uid] = !revealedPasswords[uid];
-      const span = document.getElementById(`admin-pw-val-${uid}`);
-      const btn = document.getElementById(`admin-pw-btn-${uid}`);
-      const u = cachedClients[uid] || {};
-      const pw = u.accountPassword || "(Not recorded)";
-      if (span) span.textContent = revealedPasswords[uid] ? pw : "••••••••";
-      if (btn) btn.textContent = revealedPasswords[uid] ? "Hide Pass" : "Show Pass";
-    };
-
-    window.toggleUserPartPayment = async (uid, checked) => {
-      await updateDoc(doc(db, "users", uid), { partPaymentEnabled: !!checked });
-      notifyStatus(`Part Payment option ${checked ? "ENABLED" : "DISABLED"} for ${cachedClients[uid]?.name || uid}.`);
-    };
-
-    window.openAdminPartPayModal = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      document.getElementById("adm-pp-uid").value = uid;
-      document.getElementById("adm-pp-title").textContent = `💰 Partial Payment & Dates — ${u.name}`;
-      document.getElementById("adm-pp-allow-toggle").checked = !!u.partPaymentEnabled;
-      document.getElementById("adm-pp-paid").value = Number(u.partialPaidAmount || 0);
-      document.getElementById("adm-pp-next-date").value = u.nextPartPaymentDate || "";
-      document.getElementById("adm-pp-full-date").value = u.fullPaymentDate || "";
-      draftInstallmentRows = Array.isArray(u.installmentSchedule)
-        ? u.installmentSchedule.map(r => ({ ...r }))
-        : [];
-      renderAdminPartPayRows();
-      refreshAdminPartPayPreview();
-      document.getElementById("admin-partpay-modal").classList.remove("hidden");
-    };
-
-    window.closeAdminPartPayModal = () => document.getElementById("admin-partpay-modal").classList.add("hidden");
-
-    window.refreshAdminPartPayPreview = () => {
-      const uid = document.getElementById("adm-pp-uid").value;
-      const u = cachedClients[uid];
-      if (!u) return;
-      const sym = u.currency === "USD" ? "$" : "₹";
-      const { finalTotal } = calcTotals(u, true);
-      const paid = Number(document.getElementById("adm-pp-paid").value || 0);
-      const bal = Math.max(0, finalTotal - paid);
-      const reqInfo = u.partPaymentRequest
-        ? `<div style="margin-top:6px; color:#fcd34d;">📩 User Requested: <strong>${sym}${u.partPaymentRequest.amount}</strong> • Next Date: <strong>${escapeHtml(u.partPaymentRequest.nextDate || "--")}</strong> ${u.partPaymentRequest.note ? "(" + escapeHtml(u.partPaymentRequest.note) + ")" : ""}</div>`
-        : "";
-      document.getElementById("adm-pp-live-summary").innerHTML = `
-        Total Billable: <strong>${sym}${finalTotal}</strong> • Partial Paid: <strong style="color:var(--success);">${sym}${paid}</strong> • Remaining Balance: <strong style="color:var(--warning);">${sym}${bal}</strong>
-        ${reqInfo}
-      `;
-    };
-
-    window.addInstallmentRow = () => {
-      draftInstallmentRows.push({
-        date: new Date().toISOString().split("T")[0],
-        label: `Part #${draftInstallmentRows.length + 1}`,
-        amount: 0,
-        status: "Scheduled"
-      });
-      renderAdminPartPayRows();
-    };
-
-    window.removeInstallmentRow = (idx) => {
-      draftInstallmentRows.splice(idx, 1);
-      renderAdminPartPayRows();
-    };
-
-    function renderAdminPartPayRows() {
-      const tbody = document.getElementById("adm-pp-rows-tbody");
-      if (!tbody) return;
-      if (draftInstallmentRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No extra installment date rows. Click "+ Add Date Row" to add dates & amounts.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = draftInstallmentRows.map((row, idx) => `
-        <tr>
-          <td><input type="date" value="${escapeHtml(row.date || "")}" onchange="draftInstallmentRows[${idx}].date = this.value" style="padding:5px;" /></td>
-          <td><input type="text" value="${escapeHtml(row.label || "")}" onchange="draftInstallmentRows[${idx}].label = this.value" style="padding:5px;" /></td>
-          <td><input type="number" value="${Number(row.amount || 0)}" onchange="draftInstallmentRows[${idx}].amount = Number(this.value || 0)" style="padding:5px; width:90px;" /></td>
-          <td><input type="text" value="${escapeHtml(row.status || "")}" onchange="draftInstallmentRows[${idx}].status = this.value" style="padding:5px;" /></td>
-          <td><button type="button" class="btn-danger btn-sm" onclick="removeInstallmentRow(${idx})">Del</button></td>
-        </tr>`).join("");
-    }
-
-    window.saveAdminPartPayData = async () => {
-      const uid = document.getElementById("adm-pp-uid").value;
-      if (!uid || !cachedClients[uid]) return;
-      const partPaymentEnabled = document.getElementById("adm-pp-allow-toggle").checked;
-      const partialPaidAmount = Math.max(0, Number(document.getElementById("adm-pp-paid").value || 0));
-      const nextPartPaymentDate = document.getElementById("adm-pp-next-date").value;
-      const fullPaymentDate = document.getElementById("adm-pp-full-date").value;
-
-      await updateDoc(doc(db, "users", uid), {
-        partPaymentEnabled,
-        partialPaidAmount,
-        nextPartPaymentDate,
-        fullPaymentDate,
-        installmentSchedule: draftInstallmentRows
-      });
-      closeAdminPartPayModal();
-      notifyStatus("Partial payment & dates saved!");
-    };
-
-    window.openAdminReceiptsModal = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      document.getElementById("adm-rcpt-uid").value = uid;
-      document.getElementById("adm-rcpt-title").textContent = `🧾 Payment Receipts — ${u.name}`;
-      document.getElementById("adm-rcpt-date").value = new Date().toISOString().split("T")[0];
-      document.getElementById("adm-rcpt-amt").value = calcTotals(u, true).finalTotal;
-      document.getElementById("adm-rcpt-note").value = "";
-      document.getElementById("adm-rcpt-file").value = "";
-      renderAdminReceiptsTable(uid);
-      document.getElementById("admin-receipts-modal").classList.remove("hidden");
-    };
-
-    window.closeAdminReceiptsModal = () => document.getElementById("admin-receipts-modal").classList.add("hidden");
-
-    function renderAdminReceiptsTable(uid) {
-      const u = cachedClients[uid];
-      const sym = u.currency === "USD" ? "$" : "₹";
-      const rcpts = Array.isArray(u.paymentReceipts) ? u.paymentReceipts : [];
-      const tbody = document.getElementById("adm-rcpt-tbody");
-      if (rcpts.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No receipts uploaded yet.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = rcpts.map((r, idx) => `
-        <tr>
-          <td>${escapeHtml(r.date || "--")}</td>
-          <td><small>${escapeHtml(r.uploadedBy || "User")}</small></td>
-          <td><strong>${sym}${r.amount || 0}</strong><br><small style="color:var(--muted);">${escapeHtml(r.note || "")}</small></td>
-          <td>${r.fileData ? `<a href="${r.fileData}" download="${escapeHtml(r.fileName || `Receipt_${idx + 1}`)}" class="btn btn-outline btn-sm">⬇️ File</a>` : `<small style="color:var(--muted);">Note only</small>`}</td>
-          <td>
-            <button type="button" class="btn-outline btn-sm" onclick="editAdminReceipt('${uid}', ${idx})">Edit</button>
-            <button type="button" class="btn-danger btn-sm" onclick="deleteAdminReceipt('${uid}', ${idx})">Del</button>
-          </td>
-        </tr>`).join("");
-    }
-
-    window.adminUploadReceiptForClient = async () => {
-      const uid = document.getElementById("adm-rcpt-uid").value;
-      const u = cachedClients[uid];
-      if (!u) return;
-      const file = document.getElementById("adm-rcpt-file").files[0];
-      const date = document.getElementById("adm-rcpt-date").value || new Date().toISOString().split("T")[0];
-      const amount = Number(document.getElementById("adm-rcpt-amt").value || 0);
-      const note = document.getElementById("adm-rcpt-note").value.trim() || "Admin Uploaded Receipt";
-
-      try {
-        const compressed = await compressImageOrFileToDataUrl(file);
-        const entry = {
-          id: "rcpt_" + Date.now(),
-          date,
-          uploadedBy: "Admin",
-          amount,
-          note,
-          fileName: compressed.fileName,
-          fileData: compressed.dataUrl
-        };
-        const updated = [...(u.paymentReceipts || []), entry];
-        await updateDoc(doc(db, "users", uid), { paymentReceipts: updated });
-        cachedClients[uid].paymentReceipts = updated;
-        renderAdminReceiptsTable(uid);
-        notifyStatus(compressed.wasCompressed ? "Image compressed & receipt saved!" : "Receipt saved!");
-      } catch (err) {
-        notifyStatus("Error: " + err.message);
-      }
-    };
-
-    window.editAdminReceipt = async (uid, idx) => {
-      const u = cachedClients[uid];
-      if (!u || !u.paymentReceipts[idx]) return;
-      const cur = u.paymentReceipts[idx];
-      const newAmt = prompt("Update receipt amount:", cur.amount || 0);
-      if (newAmt === null) return;
-      const newNote = prompt("Update receipt note/ref:", cur.note || "");
-      const updated = [...u.paymentReceipts];
-      updated[idx] = { ...cur, amount: Number(newAmt || 0), note: newNote !== null ? newNote : cur.note };
-      await updateDoc(doc(db, "users", uid), { paymentReceipts: updated });
-      cachedClients[uid].paymentReceipts = updated;
-      renderAdminReceiptsTable(uid);
-      notifyStatus("Receipt updated!");
-    };
-
-    window.deleteAdminReceipt = async (uid, idx) => {
-      const u = cachedClients[uid];
-      if (!u || !confirm("Delete this payment receipt?")) return;
-      const updated = u.paymentReceipts.filter((_, i) => i !== idx);
-      await updateDoc(doc(db, "users", uid), { paymentReceipts: updated });
-      cachedClients[uid].paymentReceipts = updated;
-      renderAdminReceiptsTable(uid);
-      notifyStatus("Receipt deleted!");
-    };
-
-    function loadAdminPanel() {
-      onSnapshot(collection(db, "users"), (snap) => {
-        const tbody = document.getElementById("admin-users-tbody");
-        const timersTbody = document.getElementById("admin-timers-tbody");
-        const timerSelect = document.getElementById("timer-target-uid");
-        const prevSelectedUid = timerSelect.value;
-
-        tbody.innerHTML = "";
-        timersTbody.innerHTML = "";
-        timerSelect.innerHTML = `<option value="">-- Select User / ID --</option>`;
-        cachedClients = {};
-
-        let reqCount = 0;
-        let trialCount = 0;
-        let sosCount = 0;
-        let userCount = 0;
-
-        snap.forEach((docSnap) => {
-          const u = docSnap.data();
-          const uid = docSnap.id;
-          if ((u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) return;
-          cachedClients[uid] = u;
-          userCount++;
-
-          const t = u.hourlyTimer || {};
-          const mLabel = t.machineName ? ` [${t.machineName}]` : "";
-          timerSelect.innerHTML += `<option value="${uid}">${escapeHtml(u.name)}${escapeHtml(mLabel)} (${escapeHtml(uid.slice(0, 7))})</option>`;
-
-          const remMs = t.expiresAt ? (t.expiresAt - Date.now()) : null;
-          const visLabel = t.visibility === "show" ? "Shown to User" : t.visibility === "hide" ? "Hidden from User" : "Auto (Active/All)";
-          const msgStatus = (t.showMessage && t.customMessage)
-            ? `<span class="badge badge-active">Live</span> <small>${escapeHtml(t.customMessage)}</small>`
-            : `<span class="badge badge-warn">No Active Msg</span>`;
-
-          const liveTimeHtml = !t.expiresAt
-            ? `<span style="color:var(--muted);">Not Started</span>`
-            : remMs <= 0
-              ? `<strong style="color:var(--danger);">EXPIRED — Due for Renewal</strong><br><small style="color:var(--muted);">Renewal: ${escapeHtml(new Date(t.expiresAt).toLocaleString())}</small>`
-              : `<strong style="color:#22d3ee; font-family:monospace;">${formatCountdown(remMs)}</strong><br><small style="color:var(--muted);">Balance: ${(remMs / 3600000).toFixed(1)}h • Renewal: ${escapeHtml(new Date(t.expiresAt).toLocaleString())}</small>`;
-
-          timersTbody.innerHTML += `
-            <tr>
-              <td><strong>${escapeHtml(u.name)}</strong><br><small style="color:var(--muted);">PC/ID: ${escapeHtml(t.machineName || u.rdp?.ip || uid.slice(0, 8))}</small></td>
-              <td><strong>${t.hours || defaultTimerHours}h</strong> (${t.active ? "Running" : "Idle"})<br><small style="color:#93c5fd;">${visLabel}</small></td>
-              <td id="admin-timer-cell-${uid}">${liveTimeHtml}</td>
-              <td>
-                <div style="margin-bottom:4px;">${msgStatus}</div>
-                <div style="display:flex; gap:4px;">
-                  <input type="text" id="row-user-msg-${uid}" value="${escapeHtml(t.customMessage || "")}" placeholder="Message to user..." style="padding:4px 7px; font-size:0.78rem;" />
-                  <button type="button" class="btn-whatsapp btn-sm" onclick="sendRowMessageToUser('${uid}')">Send Msg</button>
-                </div>
-              </td>
-              <td>
-                <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                  <button type="button" class="btn-primary btn-sm" onclick="pickUserForTimer('${uid}')">Update Time</button>
-                  <button type="button" class="btn-warn btn-sm" onclick="resetSelectedUserTimer('${uid}')">Reset Time</button>
-                  <button type="button" class="btn-danger btn-sm" onclick="stopUserTimer('${uid}')">Stop</button>
-                </div>
-              </td>
-            </tr>`;
-
-          const sStatus = u.serviceStatus || (u.expiryDate ? "active" : "awaiting_payment");
-          if (sStatus === "requested" || sStatus === "awaiting_payment") reqCount++;
-          if (u.trialStatus === "requested") trialCount++;
-          if (u.sosReboot) sosCount++;
-
-          const sym = u.currency === "USD" ? "$" : "₹";
-          const { rate, qty, disc, finalTotal } = calcTotals(u, true);
-          const s = u.specs || {};
-          const rdp = u.rdp || {};
-          const isPassShown = !!revealedPasswords[uid];
-          const passDisplay = isPassShown ? (u.accountPassword || "(Not recorded)") : "••••••••";
-          const partOn = !!u.partPaymentEnabled;
-          const partialPaid = Number(u.partialPaidAmount || 0);
-          const rcptCount = Array.isArray(u.paymentReceipts) ? u.paymentReceipts.length : 0;
-
-          let statusHtml = "";
-          if (sStatus === "active") statusHtml = `<span class="badge badge-active">✅ Active</span>`;
-          else if (sStatus === "requested") statusHtml = `<span class="badge badge-warn">🚀 Service Requested</span>`;
-          else if (sStatus === "rejected") statusHtml = `<span class="badge badge-expired">❌ Rejected</span>`;
-          else statusHtml = `<span class="badge badge-warn">⏳ Awaiting Payment</span>`;
-
-          const trialBadge = u.trialStatus === "requested"
-            ? `<div style="margin-top:4px;"><span class="badge badge-warn">🎁 2-HR TRIAL REQ</span> <button type="button" class="btn-success btn-sm" onclick="markTrialDone('${uid}')">Done</button></div>`
-            : u.trialStatus === "completed"
-            ? `<div style="margin-top:4px;"><span class="badge badge-active">Trial Done</span></div>`
-            : "";
-
-          const sosBadge = u.sosReboot
-            ? `<div style="margin-top:4px;"><span class="badge badge-expired">🚨 REBOOT NEEDED</span> <button type="button" class="btn-outline btn-sm" onclick="clearSos('${uid}')">Clear</button></div>`
-            : "";
-
-          let expiryControlHtml = "";
-          if (sStatus !== "active" || !u.expiryDate) {
-            expiryControlHtml = `
-              <small style="color:var(--warning);">No expiry set yet</small><br>
-              <button type="button" class="btn-success btn-sm" style="margin-top:4px;" onclick="approvePaymentAndStart30('${uid}')">✅ Approve Paid & Start 30d</button>
-            `;
-          } else {
-            const exp = new Date(u.expiryDate);
-            const today = new Date(); today.setHours(0,0,0,0);
-            const bal = Math.max(0, Math.ceil((exp - today) / (1000 * 60 * 60 * 24)));
-            expiryControlHtml = `
-              <small>Exp: <strong>${u.expiryDate}</strong></small> <span class="badge ${bal <= 5 ? 'badge-warn' : 'badge-active'}">${bal}d left</span>
-              <div style="margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;">
-                <button type="button" class="btn-primary btn-sm" onclick="extendDays('${uid}', 30, '')">+30d</button>
-                <button type="button" class="btn-outline btn-sm" onclick="adjustExpiryByDays('${uid}', 1)">+1d</button>
-                <button type="button" class="btn-outline btn-sm" onclick="adjustExpiryByDays('${uid}', -1)">-1d</button>
-                <button type="button" class="btn-warn btn-sm" onclick="extendDays('${uid}', 2, '🎁 +2d Referral Bonus')">+2d Ref</button>
-              </div>
-            `;
-          }
-
-          const partInfoHtml = `
-            <div style="margin-top:5px; padding-top:5px; border-top:1px dashed var(--border); font-size:0.76rem;">
-              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; color:#fcd34d;">
-                <input type="checkbox" ${partOn ? "checked" : ""} onchange="toggleUserPartPayment('${uid}', this.checked)" style="width:auto; min-height:auto;" />
-                Part Pay ${partOn ? "ON" : "OFF"}
-              </label>
-              <div>Paid: <strong>${sym}${partialPaid}</strong> / ${sym}${finalTotal}</div>
-              ${u.nextPartPaymentDate ? `<div>Next: <strong>${escapeHtml(u.nextPartPaymentDate)}</strong></div>` : ""}
-              ${u.fullPaymentDate ? `<div>Full: <strong>${escapeHtml(u.fullPaymentDate)}</strong></div>` : ""}
-              <button type="button" class="btn-warn btn-sm" style="margin-top:3px; padding:2px 7px; font-size:0.72rem;" onclick="openAdminPartPayModal('${uid}')">Edit Part Pay & Dates</button>
-            </div>
-          `;
-
-          const rawPhone = String(u.phone || "").trim();
-          const digits = rawPhone.replace(/\D/g, "");
-          const reminderText = `Hi ${u.name}, update from Lattice Remote PC (${qty} PC(s), ${sym}${finalTotal})${u.expiryDate ? ` — Expiry: ${u.expiryDate}` : ""}.`;
-          let contactBtn = "";
-          if (digits.startsWith("1") && digits.length === 11) {
-            contactBtn = `<a href="sms:+${digits}?body=${encodeURIComponent(reminderText)}" class="btn btn-primary btn-sm">🇺🇸 SMS</a>`;
-          } else if (digits.length >= 10) {
-            const waNum = digits.length === 10 ? "91" + digits : digits;
-            contactBtn = `<a href="https://wa.me/${waNum}?text=${encodeURIComponent(reminderText)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">🇮🇳 WA</a>`;
-          }
-
-          tbody.innerHTML += `
-            <tr class="${u.sosReboot ? 'sos-row' : ''}">
-              <td>
-                <strong>${escapeHtml(u.name)}</strong><br>
-                <small style="color:var(--muted);">${escapeHtml(u.email)}<br>${escapeHtml(u.phone || "")}</small>
-                <div style="margin-top:4px; font-size:0.76rem;">
-                  Pass: <strong id="admin-pw-val-${uid}" style="font-family:monospace; color:#93c5fd;">${escapeHtml(passDisplay)}</strong>
-                  <button type="button" id="admin-pw-btn-${uid}" class="btn-outline btn-sm" style="padding:2px 7px; min-height:auto; font-size:0.72rem;" onclick="toggleAdminUserPassword('${uid}')">${isPassShown ? "Hide Pass" : "Show Pass"}</button>
-                </div>
-                ${u.referredBy ? `<br><span class="badge badge-warn">Ref by: ${escapeHtml(u.referredBy)}</span>` : ""}
-              </td>
-              <td>
-                ${statusHtml}${trialBadge}${sosBadge}
-                <div style="margin-top:5px; display:flex; gap:4px; flex-wrap:wrap;">
-                  <button type="button" class="btn-outline btn-sm" onclick="viewClientDetails('${uid}')">Info / Proof</button>
-                  <button type="button" class="btn-success btn-sm" onclick="openAdminReceiptsModal('${uid}')">Receipts (${rcptCount})</button>
-                </div>
-              </td>
-              <td>
-                <strong>${qty} PC(s)</strong> × ${sym}${rate} ${disc > 0 ? `<span class="badge badge-active">${disc}% Off</span>` : ""}<br>
-                <strong>Total: ${sym}${finalTotal}</strong><br>
-                ${expiryControlHtml}
-                ${partInfoHtml}
-              </td>
-              <td>
-                <small><strong>${escapeHtml(s.cpu || "-")}</strong> | ${escapeHtml(s.ram || "-")}<br>
-                ${escapeHtml(s.gpu || "-")} | HS IP: ${escapeHtml(rdp.ip || "-")}<br>
-                Port: <strong style="color:#fcd34d;">${escapeHtml(rdp.port || "XXXX")}</strong></small>
-              </td>
-              <td>
-                <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                  <button type="button" class="btn-outline btn-sm" onclick="pickUserForTimer('${uid}')">⏱️ Timer</button>
-                  <button type="button" class="btn-outline btn-sm" onclick="openEditModal('${uid}')">Edit</button>
-                  <button type="button" class="btn-outline btn-sm" onclick="openAdminHistoryModal('${uid}')">History</button>
-                  ${contactBtn}
-                  <button type="button" class="btn-danger btn-sm" onclick="deleteClientRecord('${uid}')">Del</button>
-                </div>
-              </td>
-            </tr>`;
-        });
-
-        if (prevSelectedUid) timerSelect.value = prevSelectedUid;
-        if (userCount === 0) {
-          timersTbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No client accounts found yet.</td></tr>`;
-        }
-        document.getElementById("admin-alert-counter").textContent = `${reqCount} Pending/Req | ${trialCount} Trials | ${sosCount} SOS`;
-      });
-
-      const q = query(collection(db, "messages"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snap) => {
-        const list = document.getElementById("admin-msg-list");
-        list.innerHTML = "";
-        snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          const id = docSnap.id;
-          list.innerHTML += `
-            <div class="msg-item">
-              <div><strong>${escapeHtml(m.userName)}:</strong> ${escapeHtml(m.text)}</div>
-              ${m.reply ? `<div class="msg-reply"><strong>Your Reply:</strong> ${escapeHtml(m.reply)}</div>` : ""}
-              <div style="display:flex; gap:8px; margin-top:8px;">
-                <input type="text" id="reply-inp-${id}" placeholder="Write reply to ${escapeHtml(m.userName)}..." value="${escapeHtml(m.reply || '')}" />
-                <button type="button" class="btn-primary btn-sm" onclick="sendAdminReply('${id}')">Reply</button>
-              </div>
-            </div>`;
-        });
-      });
-    }
-
-    window.approvePaymentAndStart30 = async (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      const { qty, finalTotal } = calcTotals(u, true);
-      const today = new Date();
-      const exp = new Date();
-      exp.setDate(today.getDate() + 30);
-      const startStr = today.toISOString().split("T")[0];
-      const expStr = exp.toISOString().split("T")[0];
-
-      await updateDoc(doc(db, "users", uid), {
-        serviceStatus: "active",
-        startDate: startStr,
-        expiryDate: expStr,
-        totalDays: 30,
-        history: arrayUnion({
-          date: startStr,
-          label: "✅ Initial 30d Activation",
-          pcCount: qty,
-          amount: finalTotal,
-          days: 30,
-          newExpiry: expStr
-        })
-      });
-      notifyStatus(`Approved & started 30-day plan for ${u.name}!`);
-    };
-
-    window.adjustExpiryByDays = async (uid, deltaDays) => {
-      const u = cachedClients[uid];
-      if (!u || !u.expiryDate) return;
-      const base = new Date(u.expiryDate);
-      base.setDate(base.getDate() + deltaDays);
-      const newExpiry = base.toISOString().split("T")[0];
-      await updateDoc(doc(db, "users", uid), {
-        expiryDate: newExpiry,
-        totalDays: Math.max(1, (u.totalDays || 30) + deltaDays)
-      });
-      notifyStatus(`Adjusted expiry by ${deltaDays > 0 ? "+" + deltaDays : deltaDays}d to ${newExpiry}.`);
-    };
-
-    window.markTrialDone = async (uid) => { await updateDoc(doc(db, "users", uid), { trialStatus: "completed" }); notifyStatus("Trial marked completed."); };
-    window.clearSos = async (uid) => { await updateDoc(doc(db, "users", uid), { sosReboot: false }); notifyStatus("Reboot SOS cleared."); };
-
-    window.saveBroadcast = async () => {
-      const text = document.getElementById("admin-broadcast-input").value.trim();
-      await setDoc(doc(db, "settings", "global"), { broadcast: text, broadcastId: Date.now() }, { merge: true });
-      notifyStatus("Highlighted notice posted live to clients!");
-    };
-
-    window.clearBroadcast = async () => {
-      document.getElementById("admin-broadcast-input").value = "";
-      await setDoc(doc(db, "settings", "global"), { broadcast: "", broadcastId: 0 }, { merge: true });
-      notifyStatus("Notice cleared.");
-    };
-
-    window.toggleKycSetting = async (checked) => { await setDoc(doc(db, "settings", "global"), { kycRequired: checked }, { merge: true }); };
-    window.toggleSysSetting = async (checked) => { await setDoc(doc(db, "settings", "global"), { sysOnline: checked }, { merge: true }); };
-
-    window.viewClientDetails = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      const proofHtml = u.proofBase64
-        ? `<div style="margin-top:10px;"><strong>Digital Proof:</strong><br><a href="${u.proofBase64}" download="${escapeHtml(u.proofFileName || `Proof_${u.name}.jpg`)}" class="btn btn-primary btn-sm" style="margin-top:6px;">⬇️ Download Submitted Proof</a></div>`
-        : `<div style="margin-top:8px; color:var(--muted);">No digital proof uploaded.</div>`;
-
-      document.getElementById("view-client-body").innerHTML = `
-        <div class="spec-row"><span class="spec-key">User ID</span><strong style="font-family:monospace;">${escapeHtml(uid)}</strong></div>
-        <div class="spec-row"><span class="spec-key">Full Name</span><strong>${escapeHtml(u.name)}</strong></div>
-        <div class="spec-row"><span class="spec-key">Email</span><strong>${escapeHtml(u.email)}</strong></div>
-        <div class="spec-row"><span class="spec-key">Account Password</span><strong style="font-family:monospace; color:#93c5fd;">${escapeHtml(u.accountPassword || "(Not recorded)")}</strong></div>
-        <div class="spec-row"><span class="spec-key">Phone</span><strong>${escapeHtml(u.phone || "--")}</strong></div>
-        <div class="spec-row"><span class="spec-key">Current Address</span><strong>${escapeHtml(u.address || "--")}</strong></div>
-        <div class="spec-row"><span class="spec-key">Selected Plan</span><strong>${escapeHtml(u.selectedPlan || "Team Rental")}</strong></div>
-        <div class="spec-row"><span class="spec-key">PC Count & Discount</span><strong>${Math.max(1, Number(u.pcCount || 1))} PC(s) | ${u.discountPercent || 0}% Off</strong></div>
-        <div class="spec-row"><span class="spec-key">Referred By</span><strong>${escapeHtml(u.referredBy || "Direct")}</strong></div>
-        <div class="spec-row"><span class="spec-key">ID / Reference</span><strong>${escapeHtml(u.aadhaar || "Not Provided")}</strong></div>
-        <div class="spec-row"><span class="spec-key">Service Status</span><strong>${escapeHtml(u.serviceStatus || "awaiting_payment")}</strong></div>
-        ${proofHtml}
-      `;
-      document.getElementById("view-client-modal").classList.remove("hidden");
-    };
-
-    window.extendDays = async (uid, daysToAdd, customLabel) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      const { qty, finalTotal } = calcTotals(u, true);
-      const base = (u.expiryDate && new Date(u.expiryDate) > new Date()) ? new Date(u.expiryDate) : new Date();
-      base.setDate(base.getDate() + daysToAdd);
-      const newExpiry = base.toISOString().split("T")[0];
-      const todayStr = new Date().toISOString().split("T")[0];
-
-      await updateDoc(doc(db, "users", uid), {
-        serviceStatus: "active",
-        startDate: u.startDate || todayStr,
-        expiryDate: newExpiry,
-        totalDays: daysToAdd === 30 ? 30 : (u.totalDays || 30) + daysToAdd,
-        history: arrayUnion({
-          date: todayStr,
-          label: customLabel || `${daysToAdd}d Renewal`,
-          pcCount: qty,
-          amount: customLabel ? 0 : finalTotal,
-          days: daysToAdd,
-          newExpiry
-        })
-      });
-      notifyStatus(`Extended ${u.name}'s plan by ${daysToAdd} days!`);
-    };
-
-    window.openAdminHistoryModal = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      document.getElementById("hist-modal-uid").value = uid;
-      document.getElementById("hist-modal-title").textContent = `🧾 History for ${u.name}`;
-      const todayStr = new Date().toISOString().split("T")[0];
-      document.getElementById("new-hist-date").value = todayStr;
-      document.getElementById("new-hist-exp").value = u.expiryDate || todayStr;
-      document.getElementById("new-hist-pcs").value = Math.max(1, Number(u.pcCount || 1));
-      document.getElementById("new-hist-amt").value = calcTotals(u, true).finalTotal;
-      renderAdminHistoryRows(uid);
-      document.getElementById("admin-history-modal").classList.remove("hidden");
-    };
-
-    function renderAdminHistoryRows(uid) {
-      const u = cachedClients[uid];
-      const sym = u.currency === "USD" ? "$" : "₹";
-      const hist = u.history || [];
-      const tbody = document.getElementById("admin-hist-tbody");
-      if (hist.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No history entries yet.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = hist.map((h, idx) => `
-        <tr>
-          <td>${escapeHtml(h.date)}</td>
-          <td>${escapeHtml(h.label || `${h.days}d Plan`)}</td>
-          <td>${h.pcCount || 1}</td>
-          <td>${sym}${h.amount || 0}</td>
-          <td>${escapeHtml(h.newExpiry || "--")}</td>
-          <td>
-            <button type="button" class="btn-outline btn-sm" onclick="editHistoryAmount('${uid}', ${idx})">Edit</button>
-            <button type="button" class="btn-danger btn-sm" onclick="deleteHistoryEntry('${uid}', ${idx})">Del</button>
-          </td>
-        </tr>`).join("");
-    }
-
-    window.addAdminHistoryEntry = async () => {
-      const uid = document.getElementById("hist-modal-uid").value;
-      const u = cachedClients[uid];
-      if (!u) return;
-      const entry = {
-        date: document.getElementById("new-hist-date").value,
-        label: document.getElementById("new-hist-label").value.trim() || "30d Renewal",
-        pcCount: Math.max(1, Number(document.getElementById("new-hist-pcs").value || 1)),
-        amount: Number(document.getElementById("new-hist-amt").value || 0),
-        days: Number(document.getElementById("new-hist-days").value || 30),
-        newExpiry: document.getElementById("new-hist-exp").value
-      };
-      const updatedHist = [...(u.history || []), entry];
-      await updateDoc(doc(db, "users", uid), { history: updatedHist });
-      cachedClients[uid].history = updatedHist;
-      renderAdminHistoryRows(uid);
-      notifyStatus("History record added!");
-    };
-
-    window.editHistoryAmount = async (uid, idx) => {
-      const u = cachedClients[uid];
-      if (!u || !u.history[idx]) return;
-      const current = u.history[idx];
-      const newAmt = prompt("Enter updated amount paid:", current.amount || 0);
-      if (newAmt === null) return;
-      const newLabel = prompt("Enter updated label/description:", current.label || "30d Renewal");
-      const updatedHist = [...u.history];
-      updatedHist[idx] = { ...current, amount: Number(newAmt), label: newLabel || current.label };
-      await updateDoc(doc(db, "users", uid), { history: updatedHist });
-      cachedClients[uid].history = updatedHist;
-      renderAdminHistoryRows(uid);
-    };
-
-    window.deleteHistoryEntry = async (uid, idx) => {
-      const u = cachedClients[uid];
-      if (!u || !confirm("Delete this history entry?")) return;
-      const updatedHist = u.history.filter((_, i) => i !== idx);
-      await updateDoc(doc(db, "users", uid), { history: updatedHist });
-      cachedClients[uid].history = updatedHist;
-      renderAdminHistoryRows(uid);
-    };
-
-    window.deleteClientRecord = async (uid) => {
-      const u = cachedClients[uid];
-      if (!confirm(`Permanently delete ALL data for ${u ? u.name : "this client"}? This cannot be undone.`)) return;
-      await deleteDoc(doc(db, "users", uid));
-      notifyStatus("Client record deleted.");
-    };
-
-    window.sendAdminReply = async (msgId) => {
-      const reply = document.getElementById(`reply-inp-${msgId}`).value.trim();
-      await updateDoc(doc(db, "messages", msgId), { reply });
-      notifyStatus("Reply sent!");
-    };
-
-    window.openAddClientModal = () => {
-      document.getElementById("edit-modal-heading").textContent = "➕ Add New Rented PC Client";
-      document.getElementById("edit-uid").value = "manual_" + Date.now();
-      document.getElementById("edit-is-new").value = "1";
-      document.getElementById("edit-name").value = "";
-      document.getElementById("edit-email").value = "";
-      document.getElementById("edit-phone").value = "";
-      document.getElementById("edit-account-pass").value = "";
-      document.getElementById("edit-address").value = "";
-      document.getElementById("edit-service-status").value = "awaiting_payment";
-      document.getElementById("edit-currency").value = "INR";
-      document.getElementById("edit-rent").value = 3500;
-      document.getElementById("edit-pccount").value = 1;
-      document.getElementById("edit-discount").value = 0;
-      document.getElementById("edit-days").value = 30;
-      document.getElementById("edit-start").value = "";
-      document.getElementById("edit-expiry").value = "";
-      document.getElementById("edit-cpu").value = "";
-      document.getElementById("edit-ram").value = "";
-      document.getElementById("edit-gpu").value = "";
-      document.getElementById("edit-storage").value = "";
-      document.getElementById("edit-notes").value = "";
-      document.getElementById("edit-rdp-ip").value = "";
-      document.getElementById("edit-rdp-port").value = "";
-      document.getElementById("edit-rdp-user").value = "";
-      document.getElementById("edit-rdp-pass").value = "";
-      document.getElementById("edit-client-modal").classList.remove("hidden");
-    };
-
-    window.openEditModal = (uid) => {
-      const u = cachedClients[uid];
-      if (!u) return;
-      document.getElementById("edit-modal-heading").textContent = "✏️ Edit Client Plan, Expiry & Headscale/RDP";
-      document.getElementById("edit-uid").value = uid;
-      document.getElementById("edit-is-new").value = "0";
-      document.getElementById("edit-name").value = u.name || "";
-      document.getElementById("edit-email").value = u.email || "";
-      document.getElementById("edit-phone").value = u.phone || "";
-      document.getElementById("edit-account-pass").value = u.accountPassword || "";
-      document.getElementById("edit-address").value = u.address || "";
-      document.getElementById("edit-service-status").value = u.serviceStatus || (u.expiryDate ? "active" : "awaiting_payment");
-      document.getElementById("edit-currency").value = u.currency || "INR";
-      document.getElementById("edit-rent").value = u.rentAmount || 0;
-      document.getElementById("edit-pccount").value = Math.max(1, Number(u.pcCount || 1));
-      document.getElementById("edit-discount").value = u.discountPercent || 0;
-      document.getElementById("edit-days").value = u.totalDays || 30;
-      document.getElementById("edit-start").value = u.startDate || "";
-      document.getElementById("edit-expiry").value = u.expiryDate || "";
-      const s = u.specs || {};
-      document.getElementById("edit-cpu").value = s.cpu || "";
-      document.getElementById("edit-ram").value = s.ram || "";
-      document.getElementById("edit-gpu").value = s.gpu || "";
-      document.getElementById("edit-storage").value = s.storage || "";
-      document.getElementById("edit-notes").value = s.notes || "";
-      const rdp = u.rdp || {};
-      document.getElementById("edit-rdp-ip").value = rdp.ip || "";
-      document.getElementById("edit-rdp-port").value = rdp.port || "";
-      document.getElementById("edit-rdp-user").value = rdp.user || "";
-      document.getElementById("edit-rdp-pass").value = rdp.pass || "";
-      document.getElementById("edit-client-modal").classList.remove("hidden");
-    };
-
-    window.closeEditModal = () => document.getElementById("edit-client-modal").classList.add("hidden");
-
-    window.saveClientEdits = async () => {
-      const uid = document.getElementById("edit-uid").value;
-      const isNew = document.getElementById("edit-is-new").value === "1";
-      const statusVal = document.getElementById("edit-service-status").value;
-      let startVal = document.getElementById("edit-start").value;
-      let expiryVal = document.getElementById("edit-expiry").value;
-
-      if (statusVal === "active" && !expiryVal) {
-        const today = new Date();
-        const exp = new Date();
-        exp.setDate(today.getDate() + 30);
-        startVal = today.toISOString().split("T")[0];
-        expiryVal = exp.toISOString().split("T")[0];
-      }
-
-      const payload = {
-        name: document.getElementById("edit-name").value.trim(),
-        email: document.getElementById("edit-email").value.trim().toLowerCase(),
-        phone: document.getElementById("edit-phone").value.trim(),
-        accountPassword: document.getElementById("edit-account-pass").value,
-        address: document.getElementById("edit-address").value.trim(),
-        serviceStatus: statusVal,
-        currency: document.getElementById("edit-currency").value,
-        rentAmount: Number(document.getElementById("edit-rent").value),
-        pcCount: Math.max(1, Number(document.getElementById("edit-pccount").value || 1)),
-        pcQtyUpdated: true,
-        discountPercent: Math.min(100, Math.max(0, Number(document.getElementById("edit-discount").value || 0))),
-        totalDays: Number(document.getElementById("edit-days").value),
-        startDate: startVal,
-        expiryDate: expiryVal,
-        specs: {
-          cpu: document.getElementById("edit-cpu").value,
-          ram: document.getElementById("edit-ram").value,
-          gpu: document.getElementById("edit-gpu").value,
-          storage: document.getElementById("edit-storage").value,
-          notes: document.getElementById("edit-notes").value
-        },
-        rdp: {
-          ip: document.getElementById("edit-rdp-ip").value,
-          port: document.getElementById("edit-rdp-port").value.trim(),
-          user: document.getElementById("edit-rdp-user").value,
-          pass: document.getElementById("edit-rdp-pass").value
-        }
-      };
-
-      if (isNew) {
-        payload.history = [];
-        payload.sosReboot = false;
-        payload.trialStatus = "eligible";
-        payload.partPaymentEnabled = false;
-        payload.partialPaidAmount = 0;
-        payload.installmentSchedule = [];
-        payload.paymentReceipts = [];
-        await setDoc(doc(db, "users", uid), payload);
-      } else {
-        await updateDoc(doc(db, "users", uid), payload);
-      }
-      closeEditModal();
-      notifyStatus("Client data saved!");
-    };
-
-    window.handleLandingTrialClick = () => {
-      showAuth("signup");
-      document.getElementById("auth-section").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("auth-msg").textContent = "🎁 Create your free account above to unlock your 2-Hour Free Trial booking button!";
-    };
-
-    window.sharePortal = () => {
-      const url = window.location.origin + window.location.pathname;
-      const text = `Check out Lattice Remote PC — Custom workstations on rent via Headscale & RDP (2-Hour Free Trial for members)! WhatsApp, SMS & Calls: +919790342116 | SMS & Calls: +19547512404 | Email: ${BIZ_EMAIL} | ${url}`;
-      if (navigator.share) {
-        navigator.share({ title: "Lattice Remote PC Rental", text, url }).catch(() => {});
-      } else {
-        copyText(text, "Share link & details copied to clipboard!");
-      }
-    };
-
-    window.shareClientReferral = () => {
-      const refName = currentClientData ? currentClientData.name : "Client";
-      const baseUrl = window.location.origin + window.location.pathname;
-      const refUrl = `${baseUrl}?ref=${encodeURIComponent(refName)}`;
-      const msg = `Hey! I use Lattice Remote PC for high-speed remote workstations built to custom specs (Sign up to get a 2-Hour Free Trial!). Join with my referral link: ${refUrl}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-    };
-
-    window.sendCustomQuote = (channel) => {
-      const cpu = document.getElementById("q-cpu").value;
-      const ram = document.getElementById("q-ram").value;
-      const gpu = document.getElementById("q-gpu").value;
-      const dur = document.getElementById("q-dur").value;
-      const soft = document.getElementById("q-soft").value.trim() || "Standard";
-      const msg = `Hi admin, I want a quote for a Custom Remote PC Rental:\n• CPU: ${cpu}\n• RAM: ${ram}\n• GPU: ${gpu}\n• Plan: ${dur}\n• Software: ${soft}`;
-
-      if (channel === "sms_us") {
-        window.location.href = `sms:${SMS_US}?body=${encodeURIComponent(msg)}`;
-      } else if (channel === "email") {
-        window.location.href = `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent("Custom Remote PC Rental Quote")}&body=${encodeURIComponent(msg)}`;
-      } else {
-        window.open(`https://wa.me/${WA_IN}?text=${encodeURIComponent(msg)}`, "_blank");
-      }
-    };
-
-    window.showAuth = (mode) => {
-      document.getElementById("tab-signin").classList.toggle("active", mode === "signin");
-      document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
-      document.getElementById("form-signin").classList.toggle("hidden", mode !== "signin");
-      document.getElementById("form-signup").classList.toggle("hidden", mode !== "signup");
-    };
-    window.togglePw = (id) => { const el = document.getElementById(id); el.type = el.type === "password" ? "text" : "password"; };
-
-    window.toggleRdpPort = () => {
-      const el = document.getElementById("rdp-port");
-      const btn = document.getElementById("btn-toggle-port");
-      if (el.textContent === "XXXX") {
-        el.textContent = el.dataset.port || "(Not Set)";
-        if (btn) btn.textContent = "Hide Port";
-      } else {
-        el.textContent = "XXXX";
-        if (btn) btn.textContent = "Show Port";
-      }
-    };
-    window.copyRdpPort = () => {
-      const portVal = document.getElementById("rdp-port").dataset.port;
-      if (portVal) copyText(portVal, "Connection Port copied!");
-      else notifyStatus("No port assigned yet.");
-    };
-
-    window.toggleRdpPass = () => {
-      const el = document.getElementById("rdp-pass");
-      if (!el.dataset.secret) return;
-      el.textContent = el.textContent === "••••••••" ? el.dataset.secret : "••••••••";
-    };
-    window.copyRdpPass = () => { const sec = document.getElementById("rdp-pass").dataset.secret; if (sec) copyText(sec, "RDP Password copied!"); };
-    window.copyElem = (id) => copyText(document.getElementById(id).textContent, "Copied to clipboard!");
-    window.copyText = (txt, msg) => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      }
-      notifyStatus(msg);
-    };
-
-    function showModal(title, body, customWaUrl = null, renewUid = null) {
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-body").textContent = body;
-      document.getElementById("modal-wa-btn").href = customWaUrl || `https://wa.me/${WA_IN}`;
-      modalRenewTargetUid = renewUid;
-      const renewBtn = document.getElementById("modal-renew-timer-btn");
-      if (renewUid) {
-        renewBtn.textContent = `🔄 Reset +${defaultTimerHours}h Now`;
-        renewBtn.classList.remove("hidden");
-      } else {
-        renewBtn.classList.add("hidden");
-      }
-      document.getElementById("popout-modal").classList.remove("hidden");
-    }
-    window.renewFromModal = async () => {
-      if (modalRenewTargetUid) {
-        await resetSelectedUserTimer(modalRenewTargetUid);
-        closeModal();
-      }
-    };
-    window.openNoticePopout = () => {
-      if (currentBroadcast) showModal("📢 Important Update from admin", currentBroadcast);
-    };
-    window.closeModal = () => document.getElementById("popout-modal").classList.add("hidden");
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
+    setInterval(() => {
+      triggerSysStatusPopout(currentSysOnline);
+    }, 5 * 60 * 1000);
+
+    adminApi.startTickers();
   </script>
 </body>
 </html>

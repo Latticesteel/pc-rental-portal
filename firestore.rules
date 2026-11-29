@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email == "mohanrajramesh4030@gmail.com";
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Global settings: public read, admin-only write
+    match /settings/global {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // User records: strict ownership + server-side validation
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.serviceStatus == "awaiting_payment"
+        && request.resource.data.rentAmount == 0
+        && request.resource.data.discountPercent == 0
+        && request.resource.data.partPaymentEnabled == false
+        && request.resource.data.partialPaidAmount == 0
+        && (request.resource.data.pcCount == 0 || (request.resource.data.pcCount >= 5 && request.resource.data.pcCount <= 200))
+      );
+
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "pcCount",
+          "pcQtyUpdated",
+          "appliedPromoCode",
+          "trialStatus",
+          "sosReboot",
+          "serviceStatus",
+          "paymentReceipts",
+          "partPaymentRequest",
+          "history"
+        ])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["pcCount"])
+            || (request.resource.data.pcCount is int && request.resource.data.pcCount >= 5 && request.resource.data.pcCount <= 200))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["serviceStatus"])
+            || request.resource.data.serviceStatus in ["awaiting_payment", "requested"])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["trialStatus"])
+            || request.resource.data.trialStatus in ["eligible", "requested"])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["paymentReceipts"])
+            || request.resource.data.paymentReceipts.size() >= resource.data.paymentReceipts.size())
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Support & requirement messages
+    match /messages/{msgId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.reply == ""
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 600;
+      allow update, delete: if isAdmin();
+    }
+
+    // Deny all direct client access to legacy otpResets
+    match /otpResets/{docId} {
+      allow read, write: if false;
+    }
+  }
+}
